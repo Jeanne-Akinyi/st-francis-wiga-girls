@@ -1,0 +1,16 @@
+---
+// Simple numbered process (e.g. "Your journey with us").
+interface Props { steps: { title: string; text: string }[] }
+const { steps } = Astro.props;
+---
+<ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+  {steps.map((s, i) => (
+    <li class="flex gap-3 lg:flex-col">
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-on-primary" aria-hidden="true">{i + 1}</span>
+      <div>
+        <h3 class="font-semibold">{s.title}</h3>
+        <p class="mt-1 text-sm text-muted">{s.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>

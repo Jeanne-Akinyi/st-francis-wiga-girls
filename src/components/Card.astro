@@ -1,0 +1,12 @@
+---
+// The only card style on the site: flat, bordered, optional small icon.
+import Icon from './Icon.astro';
+interface Props { title: string; icon?: string; level?: 'h2' | 'h3'; class?: string }
+const { title, icon, level = 'h3', class: cls = '' } = Astro.props;
+const Heading = level;
+---
+<article class={`rounded-lg border border-line bg-surface p-5 ${cls}`}>
+  {icon && <Icon name={icon} class="h-6 w-6 text-primary" />}
+  <Heading class:list={['text-lg font-semibold', icon && 'mt-3']}>{title}</Heading>
+  <div class="mt-1.5 text-sm text-muted"><slot /></div>
+</article>

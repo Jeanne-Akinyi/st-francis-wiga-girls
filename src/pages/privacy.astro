@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+const tel = site.phone.replace(/\s/g, '');
+const updated = '17 December 2026';
+---
+<Base title="Privacy policy" description={`How ${site.name} handles personal information collected through this website, including enquiry forms and learner photos.`}>
+  <PageHeader title="Privacy policy">How we handle personal information on this website. Last updated {updated}.</PageHeader>
+
+  <Section narrow>
+    <div class="space-y-8 [&_a]:text-primary-strong [&_a]:underline [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
+    <div>
+      <h2>Who we are</h2>
+      <p>This website is run by {site.name}, {site.location}. For any question about your information, contact us at
+        <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={`tel:${tel}`}>{site.phone}</a>.</p>
+    </div>
+
+    <div>
+      <h2>What we collect, and why</h2>
+      <p>When you use our enquiry form we collect only what we need to reply to you:</p>
+      <ul>
+        <li>your name and phone number</li>
+        <li>your email address (optional)</li>
+        <li>the topic of your enquiry and your message</li>
+      </ul>
+      <p class="mt-2">We use this information only to respond to your enquiry. We do not sell it or use it for advertising.</p>
+    </div>
+
+    <div>
+      <h2>Where it goes</h2>
+      <p>Form submissions are delivered to the school’s email inbox through a form service (Web3Forms). Please do not include
+        sensitive details, such as a child’s health information, in the form. Call us instead.</p>
+    </div>
+
+    <div>
+      <h2>Photos and learner information</h2>
+      <p>We publish photographs of learners only with the consent of a parent or guardian, and we do not publish learners’ full
+        names alongside their photos. If you see a photo you would like removed, tell us and we will take it down promptly.</p>
+    </div>
+
+    <div>
+      <h2>Website statistics</h2>
+      <p>We use privacy-friendly website analytics that count visits without cookies and without identifying individual visitors.</p>
+    </div>
+
+    <div>
+      <h2>Your rights</h2>
+      <p>Under Kenya’s Data Protection Act, 2019, you may ask to see, correct or delete the personal information we hold about you.
+        Contact us using the details above and we will respond as soon as we can.</p>
+    </div>
+    </div>
+  </Section>
+</Base>

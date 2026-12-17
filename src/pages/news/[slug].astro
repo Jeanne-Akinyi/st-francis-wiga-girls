@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news', (p) => !p.data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title={post.data.title}
+  description={post.data.summary}
+  ogType="article"
+  publishedTime={post.data.date}
+  jsonLd={[{
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: post.data.title,
+    description: post.data.summary,
+    datePublished: post.data.date.toISOString(),
+    image: [new URL('/images/og-default.png', Astro.site).href],
+    author: { '@type': 'Organization', name: 'St. Francis Wiga Girls Senior School' },
+    publisher: { '@type': 'Organization', name: 'St. Francis Wiga Girls Senior School', logo: { '@type': 'ImageObject', url: new URL('/images/badge.png', Astro.site).href } },
+    mainEntityOfPage: Astro.url.href,
+  }]}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <a href="/news" class="text-sm text-primary-strong hover:underline">← All news</a>
+    <h1 class="mt-3 text-3xl font-bold">{post.data.title}</h1>
+    <time class="mt-1 block text-sm text-muted">{date}</time>
+    <div class="mt-6 space-y-4 [&_a]:text-primary-strong [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-bold">
+      <Content />
+    </div>
+  </article>
+</Base>

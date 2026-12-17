@@ -1,0 +1,29 @@
+---
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="mt-8 bg-ink text-on-dark">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm md:grid-cols-3">
+    <div>
+      <img src="/images/badge.png" alt="St. Francis Wiga Girls badge" width="68" height="60" loading="lazy" decoding="async" class="mb-3 h-[60px] w-auto rounded bg-surface p-1" />
+      <p class="font-semibold text-on-primary">{site.name}</p>
+      <p class="mt-2">{site.location}</p>
+      <p>{site.poBox}</p>
+      <p class="mt-2"><a href={`tel:${site.phone.replace(/\s/g, '')}`} class="underline">{site.phone}</a></p>
+      <p class="mt-1"><a href="/contact#find-us" class="underline">Visit us: how to get here</a></p>
+    </div>
+    <div>
+      <p class="font-semibold text-on-primary">Quick links</p>
+      <ul class="mt-2 grid grid-cols-2 gap-1">
+        {nav.map((n) => <li><a href={n.href} class="hover:underline">{n.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold text-on-primary">School details</p>
+      <p class="mt-2">{site.category}</p>
+      <p>{site.accommodation}</p>
+      <p>KNEC code: {site.knec}</p>
+    </div>
+  </div>
+  <div class="border-t border-on-primary/15 py-4 text-center text-xs">© {year} {site.name}. All rights reserved. · <a href="/privacy" class="underline">Privacy policy</a></div>
+</footer>

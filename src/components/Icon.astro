@@ -1,0 +1,18 @@
+---
+// Icons from lucide-react, rendered to static SVG at build time (no client JS shipped).
+import {
+  BookOpen, FlaskConical, Music, BedDouble, ShieldCheck, Bus, Star, GraduationCap, FileText,
+  DoorOpen, Trophy, Phone, ArrowRight, Check, Monitor, ChefHat, BrickWall, Building2, Users, Palette, MapPin, Copy, Navigation, Route, ExternalLink, Banknote, Compass,
+} from 'lucide-react';
+
+interface Props { name: string; class?: string; strokeWidth?: number }
+const { name, class: cls = 'h-6 w-6', strokeWidth = 1.8 } = Astro.props;
+const icons = {
+  book: BookOpen, flask: FlaskConical, music: Music, bed: BedDouble, shield: ShieldCheck, bus: Bus,
+  star: Star, cap: GraduationCap, doc: FileText, door: DoorOpen, trophy: Trophy, phone: Phone,
+  arrow: ArrowRight, check: Check, computer: Monitor, chef: ChefHat, wall: BrickWall, building: Building2,
+  users: Users, palette: Palette, pin: MapPin, copy: Copy, navigate: Navigation, route: Route, external: ExternalLink, cash: Banknote, compass: Compass,
+} as const;
+const Cmp = icons[name as keyof typeof icons];
+---
+{Cmp && <Cmp className={cls} strokeWidth={strokeWidth} aria-hidden="true" />}

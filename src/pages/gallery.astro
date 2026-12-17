@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { gallery } from '../data/gallery';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { srcset } from '../lib/photo';
+---
+<Base title="Gallery" description="Photos from life at St. Francis Wiga Girls Senior School.">
+  <PageHeader title="Gallery" />
+  <Section>
+    {gallery.length === 0 && <p class="text-muted">Photos coming soon.</p>}
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
+      {gallery.map((g) => (
+        <a href={g.src} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg">
+          <img src={g.src} srcset={srcset(g.src, g.width)} sizes="(min-width: 1152px) 370px, (min-width: 768px) 33vw, 50vw" alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
+        </a>
+      ))}
+    </div>
+  </Section>
+</Base>

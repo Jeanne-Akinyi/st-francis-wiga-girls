@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import HowToGetHere from '../components/HowToGetHere.astro';
+import { site } from '../data/site';
+import { mapsPinUrl } from '../lib/maps';
+const tel = site.phone.replace(/\s/g, '');
+const map = mapsPinUrl(site.map.lat, site.map.lng);
+---
+<Base title="Contact" description={`Contact ${site.name}: phone, email, location and enquiry form.`}>
+  <PageHeader title="Contact us">We are glad to hear from parents, guardians, alumni and partners.</PageHeader>
+
+  <Section>
+    <div class="grid gap-10 md:grid-cols-2">
+      <dl class="space-y-5 text-sm">
+        <div><dt class="font-semibold text-ink">Phone</dt><dd><a class="text-primary-strong underline" href={`tel:${tel}`}>{site.phone}</a></dd></div>
+        <div><dt class="font-semibold text-ink">Email</dt><dd><a class="text-primary-strong underline" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt class="font-semibold text-ink">Postal address</dt><dd>{site.poBox}</dd></div>
+        <div><dt class="font-semibold text-ink">Location</dt><dd>{site.location}<br /><a class="text-primary-strong underline" href={map} target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
+        {site.whatsapp && (
+          <div><Button href={`https://wa.me/${site.whatsapp}`} external>Chat on WhatsApp</Button></div>
+        )}
+      </dl>
+      <div>
+        <h2 class="mb-4 text-xl font-bold">Send an enquiry</h2>
+        <EnquiryForm />
+      </div>
+    </div>
+  </Section>
+
+  <Section id="find-us" tint title="Find us">
+    <HowToGetHere />
+  </Section>
+</Base>

@@ -1,0 +1,129 @@
+---
+// "How to get here". Renders ONLY from src/data/directions.ts and src/data/site.ts. Empty fields render nothing.
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import Callout from './Callout.astro';
+import { site } from '../data/site';
+import { directions } from '../data/directions';
+import { mapsDirectionsUrl, mapsPinUrl } from '../lib/maps';
+
+interface Block { summary?: string; routes?: string[]; steps?: string[]; fare?: string }
+const { lat, lng, plusCode, fullPlusCode, listingName } = site.map;
+const tel = site.phone.replace(/\s/g, '');
+const gmPin = mapsPinUrl(lat, lng);
+
+const list = (a?: string[]) => (a ?? []).map((x) => x.trim()).filter(Boolean);
+const text = (v?: string) => v?.trim() ?? '';
+const prep = (b: Block) => ({ summary: text(b.summary), routes: list(b.routes), steps: list(b.steps), fare: text(b.fare) });
+const blocks = [
+  { id: 'from-migori', title: 'From Migori town', ...prep(directions.fromMigori as Block) },
+  { id: 'from-kisumu', title: 'From Kisumu', ...prep(directions.fromKisumu as Block) },
+].filter((b) => b.summary || b.routes.length || b.steps.length || b.fare);
+const landmarkList = list(directions.landmarks);
+const roadNote = text(directions.roadNote);
+---
+<div class="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+
+  <!-- Location -->
+  <aside class="rounded-lg border border-line bg-tint p-5 lg:sticky lg:top-24" aria-labelledby="loc-title">
+    <h3 id="loc-title" class="text-xl font-bold">{site.name}</h3>
+    <p class="mt-2 text-sm">{site.location}.</p>
+    <p class="mt-1 text-sm">On Google Maps the school is listed as <strong class="text-ink">“{listingName}”</strong>.</p>
+
+    <p class="mt-4 text-sm"><span class="text-muted">Coordinates:</span> <span class="font-mono text-ink">{lat}, {lng}</span></p>
+
+    <div class="mt-4 rounded-md border border-line bg-surface p-3">
+      <p class="text-xs uppercase tracking-wide text-muted">Plus Code</p>
+      <p class="mt-0.5 select-all break-all font-mono text-2xl font-bold text-ink" id="pluscode">{plusCode}</p>
+      <p class="select-all break-all font-mono text-xs text-muted">Full code: <span id="pluscode-full">{fullPlusCode}</span></p>
+      <Button id="copy-pluscode" hidden data-copy={fullPlusCode} variant="secondary" icon="copy" class="mt-3 min-h-11 w-full sm:w-auto">
+        <span class="copy-label">Copy</span>
+      </Button>
+      <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+    </div>
+
+    <Button href={gmPin} external icon="external" class="mt-4 w-full">Open in Google Maps</Button>
+  </aside>
+
+  <!-- Routes -->
+  <div class="space-y-8">
+    {blocks.map((b) => (
+      <section aria-labelledby={b.id}>
+        <h3 id={b.id} class="text-xl font-bold">{b.title}</h3>
+        {b.summary && <p class="mt-2">{b.summary}</p>}
+        {b.routes.length > 0 && (
+          <div class="mt-4">
+            <p class="text-sm font-semibold text-ink">Route options</p>
+            <ul class="mt-1 list-disc space-y-1 pl-5">{b.routes.map((r) => <li>{r}</li>)}</ul>
+          </div>
+        )}
+        {b.steps.length > 0 && <ol class="steps mt-4">{b.steps.map((st) => <li>{st}</li>)}</ol>}
+        {b.fare && <Callout icon="cash" class="mt-4">{b.fare}</Callout>}
+      </section>
+    ))}
+
+    <section class:list={[blocks.length > 0 && 'border-t border-line pt-8']} aria-labelledby="own-vehicle">
+      <h3 id="own-vehicle" class="text-xl font-bold">By your own vehicle</h3>
+      <ol class="steps mt-3">
+        <li>Open the Google Maps pin, or use the directions buttons below.</li>
+        <li>Or search for the Plus Code <strong class="font-mono text-ink">{plusCode}</strong>.</li>
+        <li>On the map, look for “{listingName}”.</li>
+      </ol>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <Button href={mapsDirectionsUrl('Migori Town, Kenya', lat, lng)} external icon="navigate">Directions from Migori Town</Button>
+        <Button href={mapsDirectionsUrl('Kisumu, Kenya', lat, lng)} external icon="navigate">Directions from Kisumu</Button>
+      </div>
+    </section>
+
+    {landmarkList.length > 0 && (
+      <section aria-labelledby="landmarks">
+        <h3 id="landmarks" class="text-xl font-bold">Landmarks near the school</h3>
+        <ul class="mt-2 list-disc space-y-1 pl-5">{landmarkList.map((l) => <li>{l}</li>)}</ul>
+      </section>
+    )}
+    {roadNote && (
+      <section aria-labelledby="road-note">
+        <h3 id="road-note" class="text-xl font-bold">Road note</h3>
+        <p class="mt-2">{roadNote}</p>
+      </section>
+    )}
+
+    <Callout icon="phone">
+      Directions are a guide. Fares and times change. Please call the school if you are unsure:
+      <a class="font-semibold text-primary-strong underline" href={`tel:${tel}`}>{site.phone}</a>
+    </Callout>
+  </div>
+</div>
+
+<script>
+  // Copy button. Without JS the button stays hidden and the code is selectable text.
+  const btn = document.getElementById('copy-pluscode') as HTMLButtonElement | null;
+  if (btn) {
+    btn.hidden = false;
+    const label = btn.querySelector('.copy-label')!;
+    const status = document.getElementById('copy-status')!;
+    const text = btn.dataset.copy ?? '';
+    const done = (ok: boolean) => {
+      label.textContent = ok ? 'Copied' : 'Code selected';
+      status.textContent = ok ? 'Plus Code copied' : 'Could not copy automatically. The code is selected: copy it manually.';
+      setTimeout(() => { label.textContent = 'Copy'; }, 2500);
+    };
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        done(true);
+      } catch {
+        // Fallback: select the visible code so the user can copy it manually
+        const el = document.getElementById('pluscode-full');
+        if (el) {
+          const r = document.createRange();
+          r.selectNodeContents(el);
+          const sel = getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(r);
+          try { done(document.execCommand('copy')); } catch { done(false); }
+        } else done(false);
+      }
+    });
+  }
+</script>

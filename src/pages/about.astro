@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import StatList from '../components/StatList.astro';
+import KcseChart from '../components/KcseChart.astro';
+import { site, stats, needs } from '../data/site';
+import { srcset } from '../lib/photo';
+
+const needIcons = ['bed', 'computer', 'chef', 'wall'];
+const timeline = [
+  { year: '2019', text: 'Area MP Hon. Peter Francis Masara personally buys 2.5 acres and builds three classrooms to start the school.' },
+  { year: '2020', text: 'TSC posts the first Principal; the school officially begins.' },
+  { year: '2022', text: 'First KCSE candidates sit their exams.' },
+  { year: 'Today', text: 'Land expanded to 6 acres, a 200-capacity dormitory built with CDF support, a second 200-capacity storey dormitory under construction, and elevation to County School status (C4).' },
+];
+---
+<Base title="About us" description={`History, growth and achievements of ${site.name}, ${site.location}.`}>
+  <PageHeader title={`About ${site.short}`}>
+    Known as “{site.aka}”, we are a {site.category.toLowerCase()} in {site.location}. Our colours are royal blue and white.
+  </PageHeader>
+
+  <Section>
+    <div class="grid gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold md:text-3xl">Our story</h2>
+        <p class="mt-3">
+          St. Francis Wiga Girls was the dream project of the area MP, Hon. Peter Francis Masara. Girls in our community
+          face real challenges, with gold mining activity all around. Boarding facilities were therefore
+          seen as essential, and with CDF support a 200-student dormitory was built. A second storey dormitory of the same capacity is now going up.
+        </p>
+        <img src="/images/classroom-block.webp" srcset={srcset('/images/classroom-block.webp', 1600)} sizes="(min-width: 768px) 560px, 100vw" alt="Classroom block with a blue and yellow painted wall and a veranda" width="1600" height="1200" loading="lazy" decoding="async" class="mt-6 aspect-[4/3] w-full rounded-lg object-cover" />
+      </div>
+      <ol class="space-y-6 border-l-2 border-line pl-6">
+        {timeline.map((t) => (
+          <li class="relative">
+            <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-primary"></span>
+            <p class="font-semibold text-ink">{t.year}</p>
+            <p class="mt-0.5 text-sm">{t.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <Section class="!pt-0"><StatList items={stats} /></Section>
+
+  <Section tint title="Academic performance" intro="KCSE mean score since our first candidates in 2022. A steady upward trend.">
+    <div class="max-w-2xl"><KcseChart /></div>
+  </Section>
+
+  <Section title="Co-curricular achievements, 2025">
+    <div class="grid gap-4 md:grid-cols-2">
+      <Card icon="flask" title="Kenya Science and Engineering Fair">
+        <p class="font-display text-3xl font-bold text-ink">2</p>
+        <p>students reached the <strong class="text-ink">national level</strong>.</p>
+      </Card>
+      <Card icon="music" title="Music">
+        <p class="font-display text-3xl font-bold text-ink">6</p>
+        <p>students qualified for the <strong class="text-ink">regional level</strong>.</p>
+      </Card>
+    </div>
+  </Section>
+
+  <Section id="support" tint title="Support our school">
+    <p class="max-w-2xl">
+      To serve a growing population under Competency Based Education, we urgently need the following.
+      We call on government, alumni and well-wishers to join hands with us.
+    </p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {needs.map((n, i) => <Card icon={needIcons[i]} title={n.title}>{n.text}</Card>)}
+    </div>
+    <Button href="/contact" class="mt-6">Partner with us</Button>
+  </Section>
+</Base>

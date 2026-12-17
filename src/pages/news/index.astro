@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('news', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const fmt = (d: Date) => d.toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="News" description="News and updates from St. Francis Wiga Girls Senior School.">
+  <PageHeader title="News & updates" />
+  <Section narrow>
+    {posts.length === 0 && <p class="text-muted">No news yet. Please check back soon.</p>}
+    <div class="space-y-6">
+      {posts.map((p) => (
+        <article class="border-b border-line pb-6">
+          <time class="text-xs uppercase text-muted" datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+          <h2 class="mt-1 text-xl font-semibold"><a class="hover:text-primary" href={`/news/${p.id}`}>{p.data.title}</a></h2>
+          <p class="mt-2 text-muted">{p.data.summary}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+</Base>

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/*
+  Design tokens: the single place colours are defined.
+  Components and pages use ONLY the semantic names below (bg-primary, text-ink, border-line, ...).
+  To re-theme the site, change the palette here.
+*/
+@theme {
+  /* Palette: royal blue + cream */
+  --color-brand-50: #eff4ff;
+  --color-brand-100: #dbe6fe;
+  --color-brand-200: #bfd1fd;
+  --color-brand-300: #8fadf8;
+  --color-brand-600: #2346b8;
+  --color-brand-700: #1b3796;
+  --color-brand-800: #152a75;
+  --color-brand-900: #0f1f5c;
+  --color-cream-50: #fcfaf4;
+  --color-cream-100: #f5efe0;
+  --color-cream-200: #ebe0c4;
+
+  /* Semantic tokens (use these) */
+  --color-primary: var(--color-brand-600);        /* buttons, links, key shapes */
+  --color-primary-strong: var(--color-brand-700); /* hover, link text */
+  --color-ink: var(--color-brand-900);            /* headings, dark bands */
+  --color-body: #334155;                          /* body text */
+  --color-muted: #475569;                         /* secondary text */
+  --color-line: #e2e8f0;                          /* hairlines, card borders */
+  --color-field: #94a3b8;                         /* form control borders */
+  --color-surface: #ffffff;
+  --color-tint: var(--color-cream-50);            /* the one background tint */
+  --color-tint-strong: var(--color-cream-100);
+  --color-on-primary: #ffffff;                    /* text on primary / ink */
+  --color-on-dark: var(--color-brand-100);        /* secondary text on ink / primary */
+  --color-danger: #b42318;
+  --color-danger-bg: #fef3f2;
+  --color-success: #05603a;
+  --color-success-bg: #ecfdf3;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-surface text-body antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--color-ink); letter-spacing: -0.01em; }
+  a { text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-primary); color: var(--color-on-primary); }
+  /* Image placeholder while loading */
+  main img { background-color: var(--color-tint-strong); }
+  img[fetchpriority="high"] { background-color: var(--color-ink); }
+  svg text { font-family: var(--font-sans); }
+}
+
+@layer components {
+  /* Numbered steps */
+  .steps { counter-reset: step; list-style: none; }
+  .steps > li { counter-increment: step; position: relative; padding-left: 2.5rem; padding-bottom: 1rem; }
+  .steps > li:last-child { padding-bottom: 0; }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0; width: 1.75rem; height: 1.75rem; border-radius: 9999px;
+    display: grid; place-items: center; font-size: .8rem; font-weight: 700;
+    background: var(--color-primary); color: var(--color-on-primary);
+  }
+
+  /* Form feedback */
+  .field-error { display: none; margin-top: .25rem; font-size: .8rem; font-weight: 500; color: var(--color-danger); }
+  .field:user-invalid, .was-submitted .field:invalid { border-color: var(--color-danger); background: var(--color-danger-bg); }
+  .field:user-invalid ~ .field-error, .was-submitted .field:invalid ~ .field-error { display: block; }
+  .status { border-radius: .5rem; padding: .85rem 1rem; font-size: .9rem; line-height: 1.5; }
+  .status a { text-decoration: underline; font-weight: 600; }
+  .status-success { background: var(--color-success-bg); color: var(--color-success); border: 1px solid var(--color-success); }
+  .status-error { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid var(--color-danger); }
+  .spinner { display: none; width: 1.1rem; height: 1.1rem; border-radius: 9999px; border: 2.5px solid var(--color-on-dark); border-top-color: var(--color-on-primary); animation: spin .7s linear infinite; }
+  .is-loading .spinner { display: inline-block; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Smooth cross-document page transitions (no JS; ignored by browsers without support) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+
+/* Larger tap targets for footer links */
+footer a { display: inline-block; padding-block: .3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  .spinner { animation-duration: 1.6s !important; }
+  @view-transition { navigation: none; }
+}

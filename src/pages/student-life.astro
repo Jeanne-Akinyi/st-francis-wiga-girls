@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Card from '../components/Card.astro';
+import { site } from '../data/site';
+import { srcset } from '../lib/photo';
+
+const blocks = [
+  { icon: 'bed', title: 'Boarding', text: 'Most of our learners board. A 200-capacity dormitory is in use, and a second storey dormitory of the same capacity is under construction.' },
+  { icon: 'door', title: 'Day scholars', text: 'Day learners follow the full school programme and are part of every activity.' },
+  { icon: 'flask', title: 'Science & innovation', text: 'In 2025, two of our students reached the national level of the Kenya Science and Engineering Fair.' },
+  { icon: 'music', title: 'Music', text: 'Six students qualified for the regional level in Music in 2025.' },
+];
+// TODO from the school: clubs, sports teams, guidance & counselling, daily routine, facilities
+const clubs: string[] = [];
+---
+<Base title="Student life" description={`Boarding, day schooling and co-curricular life at ${site.name}.`}>
+  <PageHeader title="Student life">A safe, supportive community where girls learn, lead and thrive.</PageHeader>
+
+  <Section>
+    <div class="grid gap-4 md:grid-cols-2">
+      {blocks.map((b) => <Card level="h2" icon={b.icon} title={b.title}>{b.text}</Card>)}
+    </div>
+  </Section>
+
+  <Section class="!pt-0">
+    <img src="/images/dormitory.webp" srcset={srcset('/images/dormitory.webp', 1400)} sizes="(min-width: 1152px) 1120px, 100vw" alt="Entrance of the girls’ dormitory with a blue double door and covered porch" width="1400" height="1050" loading="lazy" decoding="async" class="aspect-[16/9] w-full rounded-lg object-cover" />
+  </Section>
+
+  {clubs.length > 0 && (
+    <Section title="Clubs & societies">
+      <ul class="flex flex-wrap gap-2">{clubs.map((c) => <li class="rounded-full border border-line bg-tint px-3 py-1 text-sm">{c}</li>)}</ul>
+    </Section>
+  )}
+</Base>
