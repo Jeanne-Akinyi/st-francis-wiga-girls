@@ -1,6 +1,6 @@
 # St. Francis Wiga Girls Senior School website
 
-Public website for St. Francis Wiga Girls Senior School, Migori, Kenya: admissions, academics, student life, news, gallery, downloads, contact and directions.
+Public website for St. Francis Wiga Girls Senior School, Migori, Kenya: admissions, academics, student life, gallery, downloads, contact and directions.
 
 Live site: https://st-francis-wiga-girls.vercel.app
 
@@ -17,7 +17,6 @@ Live site: https://st-francis-wiga-girls.vercel.app
 | **Astro Fonts API**           | Plus Jakarta Sans (body) and Fraunces (headings)            | Fonts are downloaded at build time and served from the site itself. There are no requests to Google when a visitor loads a page, which is faster and better for privacy.        |
 | **sharp**                     | Image optimisation script (dev only)                        | Photos arrive as large camera files. The script shrinks them to WebP in three sizes, blurs people and personal contact details, and builds the favicon and social-sharing card. |
 | **Vercel**                    | Hosting                                                     | Free static hosting, automatic deploys from Git, HTTPS and a global CDN.                                                                                                        |
-| **Web3Forms**                 | Enquiry form delivery                                       | The form needs no backend. Submissions go to the school's email.                                                                                                                |
 
 ## How it works
 
@@ -25,10 +24,10 @@ Live site: https://st-francis-wiga-girls.vercel.app
 src/
   data/        Content that changes: site.ts (school facts), directions.ts,
                gallery.ts, downloads.ts
-  content/     News posts (Markdown)
+  content/     Archived news posts (Markdown). The News page was removed, so these are not published
   pages/       One file per page; each becomes a static HTML page
   components/  Reusable parts: Button, Section, PageHeader, Card, StatList,
-               Callout, Process, KcseChart, Header, Footer, EnquiryForm,
+               Callout, Process, KcseChart, Header, Footer,
                HowToGetHere
   layouts/     Base.astro: the shared <head>, SEO tags, header and footer
   styles/      global.css: colour tokens, fonts and base styles
@@ -40,8 +39,8 @@ public/        Images, robots.txt, favicon
 - **Content lives in data files, not in pages.** Phone, address, map location, statistics, photos and directions are each defined once in `src/data/` and used wherever needed. To fix a phone number, edit `site.ts`.
 - **Empty means hidden.** Optional fields (directions steps, fares, landmarks, downloads, WhatsApp) render nothing when blank. Nothing is shown until it has been confirmed.
 - **Colour tokens.** `global.css` names colours by role (`primary`, `ink`, `muted`, `tint`, `on-dark`, and so on). Components use those names only. The one exception is the browser toolbar colour, `site.themeColor`, because a `<meta>` tag cannot use CSS variables. Keep it equal to `--color-ink`.
-- **Works without JavaScript.** Only three things use JS, and each degrades gracefully: the Plus Code copy button, the enquiry form submission and the optional analytics.
-- **Search engines.** Each page has a title, description, canonical URL, Open Graph and Twitter tags, and structured data (JSON-LD) describing the school, the website, breadcrumbs and news articles.
+- **Works without JavaScript.** Only three things use JS, and each degrades gracefully: the Plus Code copy button, the mobile menu and the optional analytics.
+- **Search engines.** Each page has a title, description, canonical URL, Open Graph and Twitter tags, and structured data (JSON-LD) describing the school, the website and breadcrumbs.
 - **Accessibility.** One `h1` per page, a skip link, visible focus rings, colour contrast checked against WCAG AA, reduced-motion support and alt text on every image.
 - **Privacy.** Images are WebP at `-640`, `-1024` and full sizes via `srcset`. Individual students are never named in captions or alt text. Photos showing people are blurred unless consent is confirmed. Analytics, if enabled, is Vercel's cookie-free version.
 
@@ -62,14 +61,11 @@ Create a `.env` file (never commit it) and set the same values in Vercel under P
 
 | Variable                    | Purpose                                                                                       |
 | --------------------------- | --------------------------------------------------------------------------------------------- |
-| `PUBLIC_WEB3FORMS_KEY`    | Web3Forms access key. Without it the enquiry form shows a "call or email us" message instead. |
 | `PUBLIC_VERCEL_ANALYTICS` | Set to `true` after turning on Web Analytics in Vercel.                                     |
 
 Other settings are in `src/data/site.ts`: `whatsapp`, `social` and `googleVerification` (Google Search Console).
 
 ## Common tasks
-
-**Add a news post.** Create `src/content/news/my-post.md` with the same front matter as the existing post.
 
 **Add a download.** Put the PDF in `public/docs/` and add an entry (title, category, file) to `src/data/downloads.ts`.
 
@@ -87,6 +83,5 @@ Push to the main branch. Vercel runs `npm run build` and publishes `dist/`. No s
 
 - Phone number, confirmed in writing.
 - Privacy page approval. It states that photos are published with parental consent.
-- Web3Forms key for the enquiry form.
 - Migori directions: steps, fare, landmarks and road note.
 - Fees, uniform list, term dates and principal's message.

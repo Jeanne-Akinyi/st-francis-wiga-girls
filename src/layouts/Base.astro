@@ -12,7 +12,6 @@ interface Props {
   ogType?: 'website' | 'article';
   publishedTime?: Date;
   jsonLd?: Record<string, unknown>[];
-  enquiryBand?: boolean;
 }
 const {
   title,
@@ -20,7 +19,6 @@ const {
   ogType = 'website',
   publishedTime,
   jsonLd = [],
-  enquiryBand = true,
 } = Astro.props;
 const pageTitle = title ? `${title} | ${site.short}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -116,6 +114,6 @@ const graph = [
     <Header />
     <Announcement />
     <main id="main" class="flex-1"><slot /></main>
-    <Footer band={enquiryBand} />
+    <Footer />
   </body>
 </html>

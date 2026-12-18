@@ -8,18 +8,19 @@ import StatList from '../components/StatList.astro';
 import KcseChart from '../components/KcseChart.astro';
 import { site, stats, facts, needs } from '../data/site';
 import Figure from '../components/Figure.astro';
+import { principal } from '../data/principal';
 
 const needIcons = ['bed', 'computer', 'chef', 'wall'];
 const timeline = [
   { year: '2019', text: 'Area MP Hon. Peter Francis Masara personally buys 2.5 acres and builds three classrooms to start the school.' },
   { year: '2020', text: 'TSC posts the first Principal; the school officially begins.' },
   { year: '2022', text: 'First KCSE candidates sit their exams.' },
-  { year: 'Today', text: 'Land expanded to 6 acres, a 200-capacity dormitory built with CDF support, a second 200-capacity storey dormitory under construction, and elevation to County School status (C4).' },
+  { year: 'Today', text: 'Land expanded to 6 acres, a 200-capacity dormitory built with CDF support, a second 200-capacity storey dormitory under construction, and promotion to County School status (C3).' },
 ];
 ---
 <Base title="About us" description={`History, growth and achievements of ${site.name}, ${site.location}.`}>
   <PageHeader title={`About ${site.short}`}>
-    Known as “{site.aka}”, we are a {site.category.toLowerCase()} in {site.location}. Our colours are royal blue and white.
+    Known as “{site.aka}”, we are a {site.category} in {site.location}. Our colours are royal blue and white.
   </PageHeader>
 
   <Section>
@@ -49,18 +50,16 @@ const timeline = [
   <Section class="!pt-0" title="School facts"><StatList items={facts} /></Section>
 
   <Section id="principal" tint title="Message from the Principal">
-    <div class="grid gap-8 md:grid-cols-[200px_1fr] md:items-start">
-      <div class="flex aspect-[4/5] w-full max-w-[200px] items-center justify-center rounded-lg border border-line bg-white text-sm text-muted">
-        Principal’s photo
-      </div>
+    <div class="grid gap-8 md:grid-cols-[220px_1fr] md:items-start">
+      <Figure src={principal.photo.src} alt={principal.photo.alt} width={principal.photo.width} height={principal.photo.height}
+        ratio="3/4" responsive={false} sizes="220px" position="50% 20%" class="max-w-[220px]" />
       <figure>
         <blockquote class="space-y-4 text-lg">
-          <p>[Placeholder] Welcome to St. Francis Wiga Girls. Replace this text with the Principal’s welcome message.</p>
-          <p>[Placeholder] A short paragraph on the school’s vision, our commitment to every girl’s academic and personal growth, and an invitation to families and partners.</p>
+          {principal.message.map((m) => <p>{m}</p>)}
         </blockquote>
         <figcaption class="mt-6">
-          <p class="font-semibold text-ink">[Principal’s name]</p>
-          <p class="text-sm">Principal, {site.name}</p>
+          {principal.name && <p class="font-semibold text-ink">{principal.name}</p>}
+          <p class="text-sm">{principal.title}, {site.name}</p>
         </figcaption>
       </figure>
     </div>
@@ -70,7 +69,7 @@ const timeline = [
     <div class="max-w-2xl"><KcseChart /></div>
   </Section>
 
-  <Section title="Co-curricular achievements, 2025">
+  <Section title="Co-curricular achievements, 2026">
     <div class="grid gap-4 md:grid-cols-2">
       <Card icon="flask" title="Kenya Science and Engineering Fair">
         <p class="font-display text-3xl font-bold text-ink">2</p>

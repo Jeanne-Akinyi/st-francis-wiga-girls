@@ -5,7 +5,6 @@ import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
 import Callout from '../components/Callout.astro';
 import Icon from '../components/Icon.astro';
-import EnquiryForm from '../components/EnquiryForm.astro';
 import { site } from '../data/site';
 import Figure from '../components/Figure.astro';
 
@@ -19,7 +18,7 @@ const documents = [
 ];
 const boardingList: string[] = []; // TODO: boarding requirements (bedding, uniform, etc.) from the school
 ---
-<Base title="Admissions" description={`Grade 10 admissions, day and boarding options at ${site.name}.`} enquiryBand={false}>
+<Base title="Admissions" description={`Grade 10 admissions, day and boarding options at ${site.name}.`}>
   <PageHeader title="Admissions">
     Join {site.short}, a girls’ senior school offering boarding and day schooling in Suna West, Migori County.
   </PageHeader>
@@ -34,7 +33,7 @@ const boardingList: string[] = []; // TODO: boarding requirements (bedding, unif
           <li>Choose boarding or day schooling when reporting (or contact us first).</li>
           <li>Transfers and late admissions: contact the school office for availability.</li>
         </ol>
-        <p class="mt-4 text-xs text-muted">Dates and reporting instructions are announced on our News and Downloads pages.</p>
+        <p class="mt-4 text-xs text-muted">For dates and reporting instructions, please contact the school.</p>
       </div>
       <div>
         <h2 class="text-2xl font-bold md:text-3xl">Documents to bring</h2>
@@ -69,9 +68,5 @@ const boardingList: string[] = []; // TODO: boarding requirements (bedding, unif
       Fee details follow Government guidelines for public senior schools. Download the current fee structure from our
       <a class="text-primary-strong underline" href="/downloads">Downloads</a> page or call {site.phone}.
     </p>
-  </Section>
-
-  <Section narrow tint title="Admissions enquiry">
-    <EnquiryForm subject="Admissions enquiry" />
   </Section>
 </Base>

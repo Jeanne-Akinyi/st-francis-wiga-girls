@@ -24,7 +24,7 @@ const strip = campusStrip.map((src) => gallery.find((g) => g.src === src)!).filt
 ---
 <Base
   title="Girls’ boarding & day senior school in Migori"
-  description={`${site.name}: a ${site.category.toLowerCase()} offering boarding and day schooling under CBE in Suna West, Migori County. Admissions, academics and KCSE results.`}
+  description={`${site.name}: a ${site.category.replace(/^\w/, (c) => c.toLowerCase())} offering boarding and day schooling under CBE in Suna West, Migori County. Admissions, academics and KCSE results.`}
 >
   <section class="bg-ink text-on-primary">
     <div class="grid lg:grid-cols-2">
@@ -51,7 +51,6 @@ const strip = campusStrip.map((src) => gallery.find((g) => g.src === src)!).filt
         src={hero.src} alt={hero.alt} width={hero.width} height={hero.height}
         sizes="(min-width: 1024px) 50vw, 100vw"
         ratio="hero" frame={false} priority position={heroPhoto.position}
-        imgClass="lg:origin-[85%_20%] lg:scale-[1.05]"
       />
     </div>
   </section>

@@ -12,7 +12,7 @@ const prefix = 'WhatsApp Image 2026-12-17 at ';
 const photos = {
   '14.06.21.jpeg': 'classroom-block',
   '14.06.21(1).jpeg': 'school-bus',
-  '14.06.21(2).jpeg': 'admin-block',
+  // '14.06.21(2).jpeg' (admin-block) is now built from a retouched copy by scripts/retouch-admin-block.py + optimize-extra-images.mjs
   '14.06.22.jpeg': 'water-tank',
   '14.06.22(1).jpeg': 'dormitory',
   '14.06.22(2).jpeg': 'staff-house',
@@ -23,7 +23,6 @@ const photos = {
 // and stray personal contact details painted on walls.
 const blur = {
   'classroom-block': [[2380, 1540, 3205, 2380], [3330, 1790, 3968, 2255]], // students at the veranda and on the path
-  'admin-block': [[2270, 1715, 2545, 2280]], // person seated at the table
   'water-tank': [[0, 1660, 460, 2370], [2320, 1690, 2976, 2090]], // students beside and behind the tank
   'dormitory': [[3590, 770, 3850, 950]], // handwritten personal name and phone numbers on the gable
   'staff-house': [[1390, 1225, 1550, 1305]], // small handwritten name under the sign

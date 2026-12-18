@@ -5,7 +5,7 @@ export const site = {
   short: 'St. Francis Wiga Girls',
   aka: 'Statehouse Girls of Migori',
   tagline: 'Nurturing girls to reach greater heights',
-  category: 'Public C4 County Girls’ School',
+  category: 'Public C3 County Girls’ School',
   accommodation: 'Boarding & Day',
   knec: '44744132',
   uic: 'TZET',
@@ -40,7 +40,7 @@ export const stats = [
 
 // Static school facts (shown on About)
 export const facts = [
-  { label: 'Category', value: 'Public C4 Girls' },
+  { label: 'Category', value: 'Public C3 Girls' },
   { label: 'Accommodation', value: site.accommodation },
   { label: 'KNEC code', value: site.knec },
   { label: 'County', value: 'Migori' },
@@ -51,7 +51,6 @@ export const nav = [
   { href: '/admissions', label: 'Admissions' },
   { href: '/academics', label: 'Academics' },
   { href: '/student-life', label: 'Student Life' },
-  { href: '/news', label: 'News' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/downloads', label: 'Downloads' },
   { href: '/contact', label: 'Contact' },
@@ -90,7 +89,7 @@ export const beyondClass = {
   icon: 'award',
   title: 'Beyond class',
   items: [
-    { icon: 'flask', label: 'National science fair', note: '2025' },
-    { icon: 'music', label: 'Regional music qualifiers', note: '2025' },
+    { icon: 'flask', label: 'National science fair', note: '2026' },
+    { icon: 'music', label: 'Regional music qualifiers', note: '2026' },
   ],
 };

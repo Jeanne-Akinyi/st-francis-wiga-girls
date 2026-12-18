@@ -6,6 +6,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://st-francis-wiga-girls.vercel.app',
   vite: { plugins: [tailwindcss()] },
+  // The News page was removed at the Principal's request: send old links to the homepage.
+  redirects: { '/news': '/', '/news/kcse-2025-improvement': '/' },
   integrations: [react(), sitemap()],
   // Fonts are downloaded at build time and self-hosted (no third-party requests for visitors).
   fonts: [

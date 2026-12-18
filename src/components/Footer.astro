@@ -1,10 +1,7 @@
 ---
 import { site, nav } from '../data/site';
 import IconTile from './IconTile.astro';
-import EnquiryBand from './EnquiryBand.astro';
 import { mapsPinUrl } from '../lib/maps';
-interface Props { band?: boolean }
-const { band = true } = Astro.props;
 const year = new Date().getFullYear();
 const tel = site.phone.replace(/\s/g, '');
 const details = [
@@ -15,7 +12,6 @@ const details = [
 ];
 const heading = 'text-sm font-semibold uppercase tracking-wide text-on-primary';
 ---
-{band && <EnquiryBand />}
 <footer class="focus-on-dark bg-ink text-on-dark">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:grid-cols-2 lg:grid-cols-[1.3fr_1.3fr_1fr_1fr]">
     <div>

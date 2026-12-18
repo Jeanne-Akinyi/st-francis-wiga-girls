@@ -8,6 +8,7 @@ import { srcset } from '../lib/photo';
 const ratios = {
   '4/3': 'aspect-[4/3]',
   '3/2': 'aspect-[3/2]',
+  '3/4': 'aspect-[3/4]',
   '16/10': 'aspect-[16/10]',
   '16/9': 'aspect-[16/9]',
   '21/9': 'aspect-[21/9]',
@@ -28,6 +29,7 @@ interface Props {
   position?: string;              // CSS object-position, e.g. '60% 20%'
   href?: string;
   newTab?: boolean;
+  responsive?: boolean;           // false: single-size file, no srcset
   frame?: boolean;                // false: bare image (used for the full-bleed hero)
   shadow?: boolean;
   class?: string;
@@ -35,7 +37,7 @@ interface Props {
 }
 const {
   src, alt, width, height, sizes, ratio = '4/3', caption, label, captionStyle = 'below',
-  priority = false, position, href, newTab = false, frame = true, shadow = true, class: cls = '', imgClass = '',
+  priority = false, position, href, newTab = false, frame = true, responsive = true, shadow = true, class: cls = '', imgClass = '',
 } = Astro.props;
 
 const Wrap = href ? 'a' : 'div';
@@ -52,7 +54,7 @@ const hasCaption = Boolean(caption);
   <Wrap class:list={[...box, href && 'focus-visible:outline-offset-4']} {...wrapAttrs}>
     <img
       src={src}
-      srcset={srcset(src, width)}
+      srcset={responsive ? srcset(src, width) : undefined}
       sizes={sizes}
       alt={alt}
       width={width}

@@ -4,7 +4,6 @@ import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import IconTile from '../components/IconTile.astro';
-import EnquiryForm from '../components/EnquiryForm.astro';
 import HowToGetHere from '../components/HowToGetHere.astro';
 import { site } from '../data/site';
 import { mapsPinUrl } from '../lib/maps';
@@ -18,11 +17,11 @@ const rows = [
   { icon: 'pin', label: 'Location', text: site.location, extra: { href: map, text: 'Open in Google Maps' } },
 ].filter((r) => r.text);
 ---
-<Base title="Contact" description={`Contact ${site.name}: phone, email, location and enquiry form.`} enquiryBand={false}>
+<Base title="Contact" description={`Contact ${site.name}: phone, email, location and directions.`}>
   <PageHeader title="Contact us">We are glad to hear from parents, guardians, alumni and partners.</PageHeader>
 
   <Section>
-    <div class="grid items-start gap-10 md:grid-cols-2">
+    <div class="max-w-2xl">
       <div class="rounded-xl border border-line bg-surface p-6 shadow-sm">
         <h2 class="text-xl font-bold">Contact details</h2>
         <dl class="mt-5 space-y-5 text-sm">
@@ -40,10 +39,6 @@ const rows = [
           ))}
         </dl>
         {site.whatsapp && <div class="mt-6"><Button href={`https://wa.me/${site.whatsapp}`} external>Chat on WhatsApp</Button></div>}
-      </div>
-      <div>
-        <h2 class="mb-4 text-xl font-bold">Send an enquiry</h2>
-        <EnquiryForm />
       </div>
     </div>
   </Section>
