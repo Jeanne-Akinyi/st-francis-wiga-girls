@@ -26,7 +26,7 @@ export default function MobileNav({ items, current, phone, school }: Props) {
         <span className="hidden min-[430px]:inline">Menu</span>
       </SheetTrigger>
       <SheetContent aria-describedby={undefined}>
-        <div className="border-b border-line px-5 pb-4 pt-5">
+        <div className="border-b border-line py-4 pl-5 pr-16">
           <SheetTitle className="font-display text-lg font-bold text-ink">{school}</SheetTitle>
           <SheetDescription className="text-sm text-muted">Navigate the site</SheetDescription>
         </div>
