@@ -1,5 +1,7 @@
 ---
 import { site, nav } from '../data/site';
+import MobileNav from './MobileNav';
+const links = nav.filter((n) => n.href !== '/admissions');
 const path = Astro.url.pathname;
 const current = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
@@ -11,20 +13,16 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
     </a>
 
     <nav class="hidden gap-5 text-sm lg:flex" aria-label="Main">
-      {nav.map((n) => (
+      {links.map((n) => (
         <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}
           class:list={['border-b-2 py-1 hover:text-primary', current(n.href) ? 'border-primary font-semibold text-primary-strong' : 'border-transparent text-body']}>{n.label}</a>
       ))}
     </nav>
 
-    <details class="relative lg:hidden">
-      <summary class="cursor-pointer list-none rounded-md border border-field px-3 py-2 text-sm">Menu</summary>
-      <nav class="absolute right-0 mt-2 flex w-56 flex-col rounded-lg border border-line bg-surface p-2 shadow-lg" aria-label="Mobile">
-        {nav.map((n) => (
-          <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}
-            class:list={['rounded px-3 py-2 hover:bg-tint', current(n.href) ? 'font-semibold text-primary-strong' : 'text-body']}>{n.label}</a>
-        ))}
-      </nav>
-    </details>
+    <a href="/admissions" class="hidden min-h-10 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:brightness-95 lg:inline-flex" aria-current={current('/admissions') ? 'page' : undefined}>Admissions</a>
+
+    <div class="lg:hidden">
+      <MobileNav client:load items={nav} current={path} phone={site.phoneConfirmed ? site.phone : undefined} school={site.name} />
+    </div>
   </div>
 </header>

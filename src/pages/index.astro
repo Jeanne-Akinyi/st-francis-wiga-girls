@@ -7,98 +7,101 @@ import Card from '../components/Card.astro';
 import StatList from '../components/StatList.astro';
 import Process from '../components/Process.astro';
 import KcseChart from '../components/KcseChart.astro';
-import { site, stats, pathways, kcse, journey } from '../data/site';
-import { srcset } from '../lib/photo';
+import Figure from '../components/Figure.astro';
+import { site, stats, pathways, kcse, journey, boardingHighlight, beyondClass } from '../data/site';
+import { gallery, heroPhoto, campusStrip } from '../data/gallery';
 
 const latest = kcse[kcse.length - 1];
-const facts = [
-  { label: 'Category', value: 'Public C4 Girls' },
-  { label: 'Accommodation', value: site.accommodation },
-  { label: 'KNEC code', value: site.knec },
-  { label: 'County', value: 'Migori' },
+const boarders = stats.find((x) => x.label === 'Boarders')!.value;
+const proof = [
+  { value: String(latest.mean), label: `KCSE mean, ${latest.year}` },
+  { value: boarders, label: 'Boarders' },
+  { value: String(pathways.length), label: 'Learning pathways' },
 ];
-const highlights = [
-  { icon: 'bed', title: 'Safe boarding', text: '350 boarders in a supervised environment, with a second dormitory under construction.' },
-  { icon: 'book', title: 'CBE pathways', text: 'STEM, Social Sciences, and Arts & Sports Science.' },
-  { icon: 'trophy', title: 'Rising results', text: `KCSE mean up from ${kcse[0].mean} in ${kcse[0].year} to ${latest.mean} in ${latest.year}.` },
-  { icon: 'star', title: 'Beyond class', text: 'National science fair and regional music qualifiers in 2025.' },
-];
-const strip = [
-  { src: '/images/classroom-block.webp', w: 1600, alt: 'Classroom block with a blue and yellow painted wall and a veranda' },
-  { src: '/images/staff-house.webp', w: 1600, alt: 'Staff house with a checkered tiled veranda and blue roof' },
-  { src: '/images/school-bus.webp', w: 1600, alt: 'Yellow school bus marked with the school name' },
-];
+const supporting = stats.filter((x) => ['Students', 'Boarders', 'School land'].includes(x.label));
+const hero = gallery.find((g) => g.src === heroPhoto.src)!;
+const strip = campusStrip.map((src) => gallery.find((g) => g.src === src)!).filter(Boolean);
 ---
 <Base
   title="Girls’ boarding & day senior school in Migori"
   description={`${site.name}: a ${site.category.toLowerCase()} offering boarding and day schooling under CBE in Suna West, Migori County. Admissions, academics and KCSE results.`}
 >
-  <section class="relative isolate overflow-hidden text-on-primary">
-    <img src="/images/dormitory.webp" srcset={srcset('/images/dormitory.webp', 1400)} sizes="100vw" alt="Girls’ dormitory with a blue double door and covered porch" width="1400" height="1050" fetchpriority="high" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover" />
-    <div class="absolute inset-0 -z-10 bg-ink/75"></div>
-    <div class="mx-auto max-w-6xl px-4 py-20 md:py-28">
-      <p class="text-sm font-semibold uppercase tracking-wide text-on-dark">{site.category}</p>
-      <h1 class="mt-3 max-w-3xl text-3xl font-bold leading-tight text-on-primary md:text-5xl">{site.name}</h1>
-      <p class="mt-4 max-w-2xl text-lg text-on-dark">{site.tagline}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <Button href="/admissions" variant="inverse">Admissions</Button>
-        <Button href="/contact" variant="outline-inverse">Contact us</Button>
+  <section class="bg-ink text-on-primary">
+    <div class="grid lg:grid-cols-2">
+      <div class="flex flex-col justify-center px-4 py-12 md:py-16 lg:py-20 lg:pl-[max(1rem,calc((100vw-72rem)/2+1rem))] lg:pr-12">
+        <h1 class="text-on-primary">
+          <span class="block text-sm font-semibold uppercase tracking-wide text-accent">{site.name}</span>
+          <span class="mt-3 block text-4xl font-bold leading-[1.1] md:text-5xl">{site.tagline}</span>
+        </h1>
+        <p class="mt-4 max-w-md text-lg text-on-dark">{site.category}. {site.accommodation} schooling in {site.location}.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/admissions" variant="inverse">Admissions</Button>
+          <Button href="/academics" variant="outline-inverse">Explore pathways</Button>
+        </div>
+        <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-on-primary/20 pt-6">
+          {proof.map((p) => (
+            <div class="flex flex-col-reverse">
+              <dt class="mt-1 text-xs uppercase leading-tight tracking-wide text-on-dark">{p.label}</dt>
+              <dd class="font-display text-3xl font-bold text-accent">{p.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
+      <Figure
+        src={hero.src} alt={hero.alt} width={hero.width} height={hero.height}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        ratio="hero" frame={false} priority position={heroPhoto.position}
+        imgClass="lg:origin-[85%_20%] lg:scale-[1.05]"
+      />
     </div>
   </section>
 
-  <Section class="!py-8">
-    <StatList items={facts} />
-  </Section>
-
-  <Section title="Why families choose us">
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {highlights.map((h) => <Card icon={h.icon} title={h.title}>{h.text}</Card>)}
-    </div>
-  </Section>
-
-  <Section tint title="The school in numbers" intro="KCSE mean score since our first candidates in 2022, and who lives on campus.">
-    <div class="grid items-center gap-8 lg:grid-cols-[3fr_2fr]">
-      <div>
-        <h3 class="mb-2 font-semibold">KCSE mean score (out of 12)</h3>
-        <KcseChart />
-      </div>
-      <StatList items={stats} cols={2} />
-    </div>
-  </Section>
-
   <Section title="Learning pathways" intro="Senior school under the Competency Based Education curriculum.">
     <div class="grid gap-4 md:grid-cols-3">
-      {pathways.map((p) => <Card title={p.title}>{p.text}</Card>)}
+      {pathways.map((p, i) => (
+        <Card icon={p.icon} numeral={String(i + 1).padStart(2, '0')} title={p.title}>{p.text}</Card>
+      ))}
     </div>
     <a href="/academics" class="mt-5 inline-flex items-center gap-1 font-semibold text-primary-strong hover:underline">Explore academics <Icon name="arrow" class="h-4 w-4" /></a>
   </Section>
 
-  <Section tint title="Your journey with us">
-    <Process steps={journey} />
+  <Section tint title="Why families choose us" intro="Rising KCSE results, a safe boarding environment and a full life beyond class.">
+    <div class="grid items-start gap-8 lg:grid-cols-[3fr_2fr]">
+      <KcseChart />
+      <div class="space-y-4">
+        <StatList items={supporting} cols={3} />
+        <Card icon={boardingHighlight.icon} title={boardingHighlight.title}>{boardingHighlight.text}</Card>
+        <Card icon={beyondClass.icon} title={beyondClass.title}>
+          <ul class="divide-y divide-line">
+            {beyondClass.items.map((it) => (
+              <li class="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0">
+                <span class="flex items-center gap-2.5 text-body"><Icon name={it.icon} class="h-[18px] w-[18px] shrink-0 text-primary" />{it.label}</span>
+                <span class="text-xs font-semibold text-muted">{it.note}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+    </div>
   </Section>
 
-  <Section>
+  <Section title="Your journey with us">
+    <Process steps={journey} practical={3} />
+  </Section>
+
+  <Section tint>
     <div class="flex items-end justify-between gap-4">
       <h2 class="text-2xl font-bold md:text-3xl">Around the school</h2>
       <a href="/gallery" class="inline-flex items-center gap-1 font-semibold text-primary-strong hover:underline">Full gallery <Icon name="arrow" class="h-4 w-4" /></a>
     </div>
-    <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
-      {strip.map((s, i) => (
-        <a href="/gallery" class:list={['block overflow-hidden rounded-lg', i === 2 && 'hidden md:block']}>
-          <img src={s.src} srcset={srcset(s.src, s.w)} sizes="(min-width: 768px) 33vw, 50vw" alt={s.alt} width="1600" height="1200" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
-        </a>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      {strip.map((g) => (
+        <Figure
+          src={g.src} alt={g.alt} width={g.width} height={g.height} caption={g.caption}
+          ratio="4/3" position={g.position} href="/gallery"
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 33vw, 100vw"
+        />
       ))}
     </div>
   </Section>
-
-  <section class="bg-primary text-on-primary">
-    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 md:flex-row md:items-center md:justify-between">
-      <div>
-        <h2 class="text-xl font-bold text-on-primary">Questions about joining us?</h2>
-        <p class="mt-1 text-on-dark">Call {site.phone} or send an enquiry.</p>
-      </div>
-      <Button href="/contact" variant="inverse">Enquire</Button>
-    </div>
-  </section>
 </Base>

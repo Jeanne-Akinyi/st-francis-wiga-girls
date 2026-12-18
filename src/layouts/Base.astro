@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Announcement from '../components/Announcement.astro';
 import { Font } from 'astro:assets';
 import { site } from '../data/site';
 
@@ -11,6 +12,7 @@ interface Props {
   ogType?: 'website' | 'article';
   publishedTime?: Date;
   jsonLd?: Record<string, unknown>[];
+  enquiryBand?: boolean;
 }
 const {
   title,
@@ -18,6 +20,7 @@ const {
   ogType = 'website',
   publishedTime,
   jsonLd = [],
+  enquiryBand = true,
 } = Astro.props;
 const pageTitle = title ? `${title} | ${site.short}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -111,7 +114,8 @@ const graph = [
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2 focus:bg-surface">Skip to content</a>
     <Header />
+    <Announcement />
     <main id="main" class="flex-1"><slot /></main>
-    <Footer />
+    <Footer band={enquiryBand} />
   </body>
 </html>

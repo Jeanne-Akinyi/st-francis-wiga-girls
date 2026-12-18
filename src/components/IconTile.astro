@@ -1,0 +1,12 @@
+---
+// The one icon treatment: a rounded tile with the icon inside. aria-hidden, never stretches to fill a row.
+import Icon from './Icon.astro';
+interface Props { name: string; size?: 'md' | 'sm'; tone?: 'light' | 'dark'; class?: string }
+const { name, size = 'md', tone = 'light', class: cls = '' } = Astro.props;
+const box = size === 'md' ? 'h-11 w-11 rounded-lg' : 'h-9 w-9 rounded-md';
+const glyph = size === 'md' ? 'h-[22px] w-[22px]' : 'h-[18px] w-[18px]';
+const colour = tone === 'light' ? 'bg-tint-strong text-primary' : 'bg-on-primary/10 text-accent';
+---
+<span class={`inline-grid shrink-0 place-items-center self-start ${box} ${colour} ${cls}`} aria-hidden="true">
+  <Icon name={name} class={glyph} strokeWidth={1.8} />
+</span>

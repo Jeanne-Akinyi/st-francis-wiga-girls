@@ -3,7 +3,7 @@
 import Icon from './Icon.astro';
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'inverse' | 'outline-inverse';
+  variant?: 'primary' | 'secondary' | 'inverse' | 'outline-inverse' | 'accent';
   icon?: string;
   external?: boolean;
   class?: string;
@@ -13,6 +13,7 @@ const { href, variant = 'primary', icon, external = false, class: cls = '', ...r
 const variants = {
   primary: 'bg-primary text-on-primary hover:bg-primary-strong',
   secondary: 'border border-primary bg-surface text-primary-strong hover:bg-tint',
+  accent: 'bg-accent text-on-accent hover:brightness-95',
   inverse: 'bg-surface text-ink hover:bg-tint-strong',
   'outline-inverse': 'border border-on-primary/60 text-on-primary hover:bg-on-primary/10',
 };

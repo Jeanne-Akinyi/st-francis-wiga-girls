@@ -7,7 +7,7 @@ import Callout from '../components/Callout.astro';
 import Icon from '../components/Icon.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { site } from '../data/site';
-import { srcset } from '../lib/photo';
+import Figure from '../components/Figure.astro';
 
 // TODO: confirm every item below with the school before launch
 const documents = [
@@ -19,7 +19,7 @@ const documents = [
 ];
 const boardingList: string[] = []; // TODO: boarding requirements (bedding, uniform, etc.) from the school
 ---
-<Base title="Admissions" description={`Grade 10 admissions, day and boarding options at ${site.name}.`}>
+<Base title="Admissions" description={`Grade 10 admissions, day and boarding options at ${site.name}.`} enquiryBand={false}>
   <PageHeader title="Admissions">
     Join {site.short}, a girls’ senior school offering boarding and day schooling in Suna West, Migori County.
   </PageHeader>
@@ -58,7 +58,7 @@ const boardingList: string[] = []; // TODO: boarding requirements (bedding, unif
   </Section>
 
   <Section>
-    <img src="/images/admin-block.webp" srcset={srcset('/images/admin-block.webp', 1600)} sizes="(min-width: 1152px) 1120px, 100vw" alt="School administration block, where new learners report" width="1600" height="1200" loading="lazy" decoding="async" class="aspect-[16/7] w-full rounded-lg object-cover object-[center_60%]" />
+    <Figure src="/images/admin-block.webp" alt="School administration block, where new learners report" width={1600} height={1200} ratio="16/10" position="50% 55%" caption="Administration block, where new learners report" sizes="(min-width: 768px) 768px, 100vw" class="mx-auto max-w-3xl" />
     <Callout icon="pin" class="mt-6">
       Planning to visit? <a class="font-semibold text-primary-strong underline" href="/contact#find-us">Visit us: how to get here</a>
     </Callout>

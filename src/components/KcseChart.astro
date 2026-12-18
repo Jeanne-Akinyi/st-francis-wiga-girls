@@ -1,7 +1,7 @@
 ---
-// Simple bar chart of KCSE mean score (out of 12). One colour, drawn from design tokens. Works with no JS.
+// KCSE mean score (out of 12): bars with values; first and last year emphasised. Design tokens only. Works with no JS.
 import { kcse } from '../data/site';
-const W = 480, H = 280, padL = 34, padR = 8, padT = 28, padB = 34;
+const W = 480, H = 300, padL = 34, padR = 12, padT = 30, padB = 34;
 const maxY = 12;
 const iw = W - padL - padR, ih = H - padT - padB;
 const slot = iw / kcse.length;
@@ -9,27 +9,35 @@ const bw = Math.min(64, slot * 0.55);
 const yOf = (v: number) => padT + ih - (v / maxY) * ih;
 const bars = kcse.map((k, i) => ({ ...k, x: padL + slot * i + slot / 2, y: yOf(k.mean) }));
 const grid = [0, 3, 6, 9, 12];
+const first = kcse[0], last = kcse[kcse.length - 1];
+const gain = +(last.mean - first.mean).toFixed(1);
 const summary = kcse.map((k) => `${k.year}: ${k.mean}`).join(', ');
 ---
-<figure>
+<figure class="rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-6">
+  <figcaption class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <span class="font-semibold text-ink">KCSE mean score (out of 12)</span>
+    <span class="text-sm text-muted">
+      <strong class="text-success">{gain > 0 ? '+' : ''}{gain}</strong> since {first.year}
+    </span>
+  </figcaption>
   <svg viewBox={`0 0 ${W} ${H}`} class="h-auto w-full" role="img" aria-label={`KCSE mean score by year, out of 12. ${summary}`}>
     {grid.map((g) => (
       <g>
-        <line class="stroke-line" x1={padL} x2={W - padR} y1={yOf(g)} y2={yOf(g)} />
+        <line class="stroke-line" x1={padL} x2={W - padR} y1={yOf(g)} y2={yOf(g)} stroke-dasharray={g === 0 ? undefined : '3 4'} />
         <text class="fill-muted" x={padL - 8} y={yOf(g) + 4} text-anchor="end" font-size="12">{g}</text>
       </g>
     ))}
-    {bars.map((b) => (
+    {bars.map((b, i) => (
       <g>
-        <rect class="fill-primary" x={b.x - bw / 2} y={b.y} width={bw} height={yOf(0) - b.y} rx="3" />
-        <text class="fill-ink" x={b.x} y={b.y - 8} text-anchor="middle" font-size="15" font-weight="700">{b.mean}</text>
-        <text class="fill-muted" x={b.x} y={H - 10} text-anchor="middle" font-size="13">{b.year}</text>
+        <rect class={i === bars.length - 1 ? 'fill-primary' : 'fill-brand-300'} x={b.x - bw / 2} y={b.y} width={bw} height={yOf(0) - b.y} rx="4" />
+        <text class="fill-ink" x={b.x} y={b.y - 8} text-anchor="middle" font-size="16" font-weight="700">{b.mean}</text>
+        <text class={i === 0 || i === bars.length - 1 ? 'fill-ink' : 'fill-muted'} x={b.x} y={H - 10} text-anchor="middle" font-size="13" font-weight={i === 0 || i === bars.length - 1 ? '700' : '400'}>{b.year}</text>
       </g>
     ))}
   </svg>
   <table class="sr-only">
     <caption>KCSE mean score by year, out of 12</caption>
     <thead><tr><th>Year</th><th>Mean score</th></tr></thead>
-    <tbody>{kcse.map((k) => <tr><td>{k.year}</td><td>{k.mean}</td></tr>)}</tbody>
+    <tbody>{kcse.map((k, i) => <tr><td>{k.year}</td><td>{k.mean}</td></tr>)}</tbody>
   </table>
 </figure>

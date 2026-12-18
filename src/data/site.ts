@@ -1,3 +1,5 @@
+import { downloads } from './downloads';
+
 export const site = {
   name: 'St. Francis Wiga Girls Senior School',
   short: 'St. Francis Wiga Girls',
@@ -19,6 +21,7 @@ export const site = {
     listingName: 'Wiga girls high secondary', // name of the Google Maps listing
   },
   phone: '+254 141 522 526',
+  phoneConfirmed: false, // README: confirm in writing, then set true to show call links on the site
   poBox: 'P.O. Box 891, Migori', // confirmed by the school
   email: 'wigagirls4@gmail.com',
   whatsapp: '', // TODO e.g. 254141522526 if the number has WhatsApp
@@ -35,6 +38,14 @@ export const stats = [
   { value: '6.8', label: 'KCSE mean, 2025' },
 ];
 
+// Static school facts (shown on About)
+export const facts = [
+  { label: 'Category', value: 'Public C4 Girls' },
+  { label: 'Accommodation', value: site.accommodation },
+  { label: 'KNEC code', value: site.knec },
+  { label: 'County', value: 'Migori' },
+];
+
 export const nav = [
   { href: '/about', label: 'About' },
   { href: '/admissions', label: 'Admissions' },
@@ -44,12 +55,12 @@ export const nav = [
   { href: '/gallery', label: 'Gallery' },
   { href: '/downloads', label: 'Downloads' },
   { href: '/contact', label: 'Contact' },
-];
+].filter((n) => n.href !== '/downloads' || downloads.length > 0); // empty means hidden
 
 export const pathways = [
-  { title: 'STEM', text: 'Pure and applied sciences, mathematics and technology.' },
-  { title: 'Social Sciences', text: 'Languages, humanities and business studies.' },
-  { title: 'Arts & Sports Science', text: 'Creative arts, sports and talent development.' },
+  { title: 'STEM', icon: 'flask', text: 'Pure and applied sciences, mathematics and technology.' },
+  { title: 'Social Sciences', icon: 'landmark', text: 'Languages, humanities and business studies.' },
+  { title: 'Arts & Sports Science', icon: 'drama', text: 'Creative arts, sports and talent development.' },
 ];
 
 export const kcse = [
@@ -72,3 +83,14 @@ export const journey = [
   { title: 'Learn', text: 'Follow a Competency Based Education pathway.', icon: 'book' },
   { title: 'Excel', text: 'Grow in academics and co-curricular activities.', icon: 'trophy' },
 ];
+
+// Homepage "Why families choose us" cards
+export const boardingHighlight = { icon: 'bed', title: 'Safe boarding', text: 'A supervised boarding environment, with a second dormitory under construction.' };
+export const beyondClass = {
+  icon: 'award',
+  title: 'Beyond class',
+  items: [
+    { icon: 'flask', label: 'National science fair', note: '2025' },
+    { icon: 'music', label: 'Regional music qualifiers', note: '2025' },
+  ],
+};

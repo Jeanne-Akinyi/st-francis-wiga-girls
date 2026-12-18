@@ -17,8 +17,8 @@ const latest = kcse[kcse.length - 1];
 
   <Section title="Senior school pathways">
     <div class="grid gap-4 md:grid-cols-3">
-      {pathways.map((p) => (
-        <Card title={p.title}>
+      {pathways.map((p, i) => (
+        <Card icon={p.icon} numeral={String(i + 1).padStart(2, '0')} title={p.title}>
           <p>{p.text}</p>
           {subjects[p.title]?.length > 0 && (
             <ul class="mt-3 list-disc pl-5 text-body">{subjects[p.title].map((s) => <li>{s}</li>)}</ul>
@@ -32,7 +32,7 @@ const latest = kcse[kcse.length - 1];
   <Section tint>
     <div class="md:flex md:items-center md:justify-between md:gap-6">
       <div>
-        <h2 class="text-xl font-bold md:text-2xl">A steady upward trend</h2>
+        <h2 class="text-xl font-bold md:text-2xl">Rising KCSE results</h2>
         <p class="mt-1 text-muted">KCSE mean score rose from {kcse[0].mean} in {kcse[0].year} to {latest.mean} in {latest.year}.</p>
       </div>
       <Button href="/about" class="mt-4 md:mt-0">See full results</Button>

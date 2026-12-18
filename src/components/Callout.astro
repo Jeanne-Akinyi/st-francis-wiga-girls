@@ -1,10 +1,10 @@
 ---
-// Short note / notice box.
-import Icon from './Icon.astro';
+// Short note / notice box with the standard icon tile.
+import IconTile from './IconTile.astro';
 interface Props { icon?: string; class?: string }
 const { icon, class: cls = '' } = Astro.props;
 ---
-<div class={`flex items-start gap-3 rounded-lg border border-line bg-tint p-4 text-sm text-body ${cls}`}>
-  {icon && <Icon name={icon} class="mt-0.5 h-4 w-4 shrink-0 text-primary" />}
-  <div class="min-w-0 flex-1"><slot /></div>
+<div class={`flex items-start gap-4 rounded-xl border border-line bg-tint p-4 text-sm text-body ${cls}`}>
+  {icon && <IconTile name={icon} />}
+  <div class="min-w-0 flex-1 pt-2.5"><slot /></div>
 </div>

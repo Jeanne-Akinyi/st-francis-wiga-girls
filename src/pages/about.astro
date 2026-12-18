@@ -6,8 +6,8 @@ import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import StatList from '../components/StatList.astro';
 import KcseChart from '../components/KcseChart.astro';
-import { site, stats, needs } from '../data/site';
-import { srcset } from '../lib/photo';
+import { site, stats, facts, needs } from '../data/site';
+import Figure from '../components/Figure.astro';
 
 const needIcons = ['bed', 'computer', 'chef', 'wall'];
 const timeline = [
@@ -31,7 +31,7 @@ const timeline = [
           face real challenges, with gold mining activity all around. Boarding facilities were therefore
           seen as essential, and with CDF support a 200-student dormitory was built. A second storey dormitory of the same capacity is now going up.
         </p>
-        <img src="/images/classroom-block.webp" srcset={srcset('/images/classroom-block.webp', 1600)} sizes="(min-width: 768px) 560px, 100vw" alt="Classroom block with a blue and yellow painted wall and a veranda" width="1600" height="1200" loading="lazy" decoding="async" class="mt-6 aspect-[4/3] w-full rounded-lg object-cover" />
+        <Figure src="/images/classroom-block.webp" alt="Classroom block with a blue and yellow painted wall and a veranda" width={1600} height={1200} ratio="4/3" caption="Classroom block" sizes="(min-width: 768px) 50vw, 100vw" class="mt-6" />
       </div>
       <ol class="space-y-6 border-l-2 border-line pl-6">
         {timeline.map((t) => (
@@ -46,8 +46,27 @@ const timeline = [
   </Section>
 
   <Section class="!pt-0"><StatList items={stats} /></Section>
+  <Section class="!pt-0" title="School facts"><StatList items={facts} /></Section>
 
-  <Section tint title="Academic performance" intro="KCSE mean score since our first candidates in 2022. A steady upward trend.">
+  <Section id="principal" tint title="Message from the Principal">
+    <div class="grid gap-8 md:grid-cols-[200px_1fr] md:items-start">
+      <div class="flex aspect-[4/5] w-full max-w-[200px] items-center justify-center rounded-lg border border-line bg-white text-sm text-muted">
+        Principal’s photo
+      </div>
+      <figure>
+        <blockquote class="space-y-4 text-lg">
+          <p>[Placeholder] Welcome to St. Francis Wiga Girls. Replace this text with the Principal’s welcome message.</p>
+          <p>[Placeholder] A short paragraph on the school’s vision, our commitment to every girl’s academic and personal growth, and an invitation to families and partners.</p>
+        </blockquote>
+        <figcaption class="mt-6">
+          <p class="font-semibold text-ink">[Principal’s name]</p>
+          <p class="text-sm">Principal, {site.name}</p>
+        </figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section tint title="Academic performance" intro="KCSE mean score since our first candidates in 2022, with our best result yet in 2025.">
     <div class="max-w-2xl"><KcseChart /></div>
   </Section>
 

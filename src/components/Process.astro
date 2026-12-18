@@ -1,16 +1,23 @@
 ---
-// Simple numbered process (e.g. "Your journey with us").
-interface Props { steps: { title: string; text: string }[] }
-const { steps } = Astro.props;
+// Numbered process. The first `practical` steps are the actions a family takes (large);
+// the rest are outcomes (smaller, quieter).
+interface Props { steps: { title: string; text: string }[]; practical?: number }
+const { steps, practical = steps.length } = Astro.props;
 ---
 <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-  {steps.map((s, i) => (
-    <li class="flex gap-3 lg:flex-col">
-      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-on-primary" aria-hidden="true">{i + 1}</span>
-      <div>
-        <h3 class="font-semibold">{s.title}</h3>
-        <p class="mt-1 text-sm text-muted">{s.text}</p>
-      </div>
-    </li>
-  ))}
+  {steps.map((s, i) => {
+    const main = i < practical;
+    return (
+      <li class="flex gap-3 lg:flex-col">
+        <span
+          class:list={['grid shrink-0 place-items-center rounded-full font-bold', main ? 'h-10 w-10 bg-primary text-base text-on-primary' : 'h-8 w-8 border border-primary text-sm text-primary']}
+          aria-hidden="true"
+        >{i + 1}</span>
+        <div>
+          <h3 class:list={[main ? 'font-semibold' : 'text-base font-medium text-muted']}>{s.title}</h3>
+          <p class:list={['mt-1 text-sm', main ? 'text-body' : 'text-muted']}>{s.text}</p>
+        </div>
+      </li>
+    );
+  })}
 </ol>

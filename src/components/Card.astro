@@ -1,12 +1,24 @@
 ---
-// The only card style on the site: flat, bordered, optional small icon.
+// The only card style on the site: bordered, soft shadow, icon in a tile. Optional large numeral + accent rule
+// (used for pathways). Pass `href` to make the whole card a link.
 import Icon from './Icon.astro';
-interface Props { title: string; icon?: string; level?: 'h2' | 'h3'; class?: string }
-const { title, icon, level = 'h3', class: cls = '' } = Astro.props;
+import IconTile from './IconTile.astro';
+interface Props { title: string; icon?: string; numeral?: string; level?: 'h2' | 'h3'; href?: string; class?: string }
+const { title, icon, numeral, level = 'h3', href, class: cls = '' } = Astro.props;
 const Heading = level;
+const top = Boolean(icon || numeral);
 ---
-<article class={`rounded-lg border border-line bg-surface p-5 ${cls}`}>
-  {icon && <Icon name={icon} class="h-6 w-6 text-primary" />}
-  <Heading class:list={['text-lg font-semibold', icon && 'mt-3']}>{title}</Heading>
-  <div class="mt-1.5 text-sm text-muted"><slot /></div>
+<article class={`group relative rounded-xl border border-line bg-surface p-5 shadow-sm transition duration-200 ${href ? 'hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-within:shadow-md' : ''} ${cls}`}>
+  {top && (
+    <div class="flex items-start justify-between gap-4">
+      {icon ? <IconTile name={icon} /> : <span></span>}
+      {numeral && <span class="font-display text-5xl font-bold leading-none text-brand-200" aria-hidden="true">{numeral}</span>}
+    </div>
+  )}
+  {numeral && <span class="mt-4 block h-1 w-10 rounded-full bg-accent" aria-hidden="true"></span>}
+  <Heading class:list={['text-lg font-semibold leading-snug', top && 'mt-4']}>
+    {href ? <a href={href} class="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-offset-4">{title}</a> : title}
+  </Heading>
+  <div class="mt-2 text-sm leading-relaxed text-muted"><slot /></div>
+  {href && <Icon name="arrow" class="mt-3 h-5 w-5 text-primary transition-transform group-hover:translate-x-1" />}
 </article>

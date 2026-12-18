@@ -5,7 +5,7 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 interface Props { subject?: string }
 const { subject = 'Website enquiry' } = Astro.props;
 const tel = site.phone.replace(/\s/g, '');
-const input = 'field mt-1 w-full rounded-md border border-field bg-surface px-3 py-2.5 text-base focus:border-primary';
+const input = 'field mt-1 w-full rounded-lg border border-field bg-surface px-3 py-2.5 text-base focus:border-primary';
 ---
 <form id="enquiry" class="space-y-4" novalidate data-has-key={key ? 'yes' : 'no'}>
   <input type="hidden" name="access_key" value={key} />
@@ -13,12 +13,12 @@ const input = 'field mt-1 w-full rounded-md border border-field bg-surface px-3 
   <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
   <div class="grid gap-4 sm:grid-cols-2">
-    <label class="text-sm font-medium">Your name
+    <label class="text-sm font-medium">Your name <span class="text-danger" aria-hidden="true">*</span>
       <input name="name" required minlength="2" class={input} autocomplete="name" />
       <span class="field-error">Please enter your name.</span>
     </label>
-    <label class="text-sm font-medium">Phone
-      <input name="phone" type="tel" required pattern="[0-9+()\s\-]{9,}" inputmode="tel" class={input} autocomplete="tel" />
+    <label class="text-sm font-medium">Phone <span class="text-danger" aria-hidden="true">*</span>
+      <input name="phone" type="tel" required aria-required="true" pattern="[0-9+()\s\-]{9,}" inputmode="tel" class={input} autocomplete="tel" />
       <span class="field-error">Please enter a phone number we can call.</span>
     </label>
   </div>
@@ -37,7 +37,7 @@ const input = 'field mt-1 w-full rounded-md border border-field bg-surface px-3 
       </select>
     </label>
   </div>
-  <label class="block text-sm font-medium">Message
+  <label class="block text-sm font-medium">Message <span class="text-danger" aria-hidden="true">*</span>
     <textarea name="message" rows="5" required minlength="5" class={input}></textarea>
     <span class="field-error">Please write a short message.</span>
   </label>
@@ -47,7 +47,7 @@ const input = 'field mt-1 w-full rounded-md border border-field bg-surface px-3 
     <span class="btn-label">Send enquiry</span>
   </Button>
 
-  <p class="text-xs text-muted">We use your details only to reply to your enquiry. See our <a href="/privacy" class="underline">privacy policy</a>.</p>
+  <p class="text-xs text-muted"><span class="text-danger" aria-hidden="true">*</span> Required. We use your details only to reply to your enquiry. See our <a href="/privacy" class="underline">privacy policy</a>.</p>
 
   <div id="enquiry-status" class="status" role="status" aria-live="polite" hidden></div>
 

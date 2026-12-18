@@ -1,0 +1,15 @@
+---
+import { announcement as a } from '../data/announcement';
+const expired = a.hideAfter ? new Date() > new Date(`${a.hideAfter}T23:59:59`) : false;
+const visible = a.show && !expired;
+---
+{visible && (
+  <aside aria-label="Announcement" class="border-b border-line bg-tint-strong text-ink">
+    <div class="mx-auto max-w-6xl px-4 py-1.5 text-sm leading-snug">
+      <p class="!max-w-none">
+        <strong class="font-semibold">{a.label}:</strong> {a.status}, checked {a.checked}. {a.text}
+        {a.link && ' '}{a.link && <a href={a.link.href} class="whitespace-nowrap text-primary-strong underline hover:no-underline">{a.link.label} &rarr;</a>}
+      </p>
+    </div>
+  </aside>
+)}

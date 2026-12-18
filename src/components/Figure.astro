@@ -1,0 +1,78 @@
+---
+// The one image treatment for the whole site: fixed aspect ratio (no layout shift), overflow hidden,
+// consistent radius + low-opacity ring, tint while loading, object-cover (never stretched).
+// Pass `href` only when the image really is a link: then (and only then) it gets a subtle hover zoom.
+import { srcset } from '../lib/photo';
+
+// Literal class names so Tailwind can see them. Do not build these dynamically.
+const ratios = {
+  '4/3': 'aspect-[4/3]',
+  '3/2': 'aspect-[3/2]',
+  '16/10': 'aspect-[16/10]',
+  '16/9': 'aspect-[16/9]',
+  '21/9': 'aspect-[21/9]',
+  'hero': 'aspect-[16/10] lg:aspect-auto lg:h-full',
+} as const;
+
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes: string;
+  ratio?: keyof typeof ratios;
+  caption?: string;
+  label?: string;                 // small category label shown before the caption
+  captionStyle?: 'below' | 'overlay';
+  priority?: boolean;             // hero only: eager + high fetch priority
+  position?: string;              // CSS object-position, e.g. '60% 20%'
+  href?: string;
+  newTab?: boolean;
+  frame?: boolean;                // false: bare image (used for the full-bleed hero)
+  shadow?: boolean;
+  class?: string;
+  imgClass?: string;
+}
+const {
+  src, alt, width, height, sizes, ratio = '4/3', caption, label, captionStyle = 'below',
+  priority = false, position, href, newTab = false, frame = true, shadow = true, class: cls = '', imgClass = '',
+} = Astro.props;
+
+const Wrap = href ? 'a' : 'div';
+const wrapAttrs = href ? { href, ...(newTab ? { target: '_blank', rel: 'noopener' } : {}) } : {};
+const box = [
+  'relative block overflow-hidden bg-tint-strong',
+  ratios[ratio],
+  frame && 'rounded-xl ring-1 ring-ink/10',
+  frame && shadow && 'shadow-sm',
+];
+const hasCaption = Boolean(caption);
+---
+<figure class:list={['group', cls]}>
+  <Wrap class:list={[...box, href && 'focus-visible:outline-offset-4']} {...wrapAttrs}>
+    <img
+      src={src}
+      srcset={srcset(src, width)}
+      sizes={sizes}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      decoding="async"
+      style={position ? `object-position:${position}` : undefined}
+      class:list={['h-full w-full object-cover', href && 'transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100', imgClass]}
+    />
+    {hasCaption && captionStyle === 'overlay' && (
+      <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/50 to-transparent px-4 pb-3 pt-10 text-sm font-medium text-on-primary">
+        {caption}
+      </span>
+    )}
+  </Wrap>
+  {hasCaption && captionStyle === 'below' && (
+    <figcaption class="mt-2.5 px-1 text-left text-sm leading-snug text-muted">
+      {label && <span class="mr-2 text-xs font-semibold uppercase tracking-wide text-primary-strong">{label}</span>}
+      {caption}
+    </figcaption>
+  )}
+</figure>

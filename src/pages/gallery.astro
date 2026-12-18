@@ -1,20 +1,49 @@
 ---
 import Base from '../layouts/Base.astro';
-import { gallery } from '../data/gallery';
+import { gallery, galleryIntro, galleryNote } from '../data/gallery';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
-import { srcset } from '../lib/photo';
+import Figure from '../components/Figure.astro';
+import IconTile from '../components/IconTile.astro';
+
+const sizesFor = (i: number) => i === 0
+  ? '(min-width: 1024px) 66vw, 100vw'
+  : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
+const noteClass = 'items-start gap-4 rounded-xl border border-line bg-tint p-4 text-sm';
 ---
 <Base title="Gallery" description="Photos from life at St. Francis Wiga Girls Senior School.">
-  <PageHeader title="Gallery" />
+  <PageHeader title="Gallery">{galleryIntro}</PageHeader>
   <Section>
     {gallery.length === 0 && <p class="text-muted">Photos coming soon.</p>}
-    <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
-      {gallery.map((g) => (
-        <a href={g.src} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg">
-          <img src={g.src} srcset={srcset(g.src, g.width)} sizes="(min-width: 1152px) 370px, (min-width: 768px) 33vw, 50vw" alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
-        </a>
-      ))}
+    <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {gallery.map((g, i) => {
+        const figure = (
+          <Figure
+            src={g.src} alt={g.alt} width={g.width} height={g.height}
+            caption={g.caption} label={g.album} position={g.position}
+            href={g.src} newTab
+            ratio={i === 0 ? '16/10' : '4/3'}
+            class={i === 0 ? 'sm:col-span-2' : ''}
+            sizes={sizesFor(i)}
+          />
+        );
+        // Desktop: the privacy note sits under the second photo, filling the space beside the taller featured image.
+        return i === 1 ? (
+          <div class="space-y-5">
+            {figure}
+            <aside class={`hidden lg:flex ${noteClass}`}>
+              <IconTile name="shield" size="sm" />
+              <p class="pt-1.5">{galleryNote} <a href="/privacy" class="font-semibold text-primary-strong underline">Privacy policy</a></p>
+            </aside>
+          </div>
+        ) : figure;
+      })}
+      {gallery.length > 0 && (
+        <aside class={`flex self-start sm:col-span-1 lg:hidden ${noteClass}`}>
+          <IconTile name="shield" size="sm" />
+          <p class="pt-1.5">{galleryNote} <a href="/privacy" class="font-semibold text-primary-strong underline">Privacy policy</a></p>
+        </aside>
+      )}
     </div>
   </Section>
 </Base>
