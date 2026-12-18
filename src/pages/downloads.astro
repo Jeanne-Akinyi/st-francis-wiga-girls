@@ -7,8 +7,8 @@ import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 const groups = Object.entries(Object.groupBy(downloads, (d) => d.category));
 ---
-<Base title="Downloads" description="School calendar, fee structure, forms and circulars.">
-  <PageHeader title="Downloads">Calendar, fee structure, forms and circulars.</PageHeader>
+<Base title="Downloads" description="Fee structure, uniform list, admission forms and school rules.">
+  <PageHeader title="Downloads">Fee structure, uniform list, admission forms and school rules.</PageHeader>
   <Section narrow>
     {groups.length === 0 && (
       <p class="text-muted">Documents will be posted here soon. For now, please call {site.phone}.</p>

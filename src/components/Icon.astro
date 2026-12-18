@@ -2,7 +2,7 @@
 // Icons from lucide-react, rendered to static SVG at build time (no client JS shipped).
 import {
   BookOpen, FlaskConical, Music, BedDouble, ShieldCheck, Bus, Star, GraduationCap, FileText,
-  DoorOpen, Trophy, Phone, ArrowRight, Check, Monitor, ChefHat, BrickWall, Building2, Users, Palette, MapPin, Copy, Navigation, Route, ExternalLink, Banknote, Compass, Landmark, Award, Drama, Medal, Mail, Wallet, ArrowUpRight,
+  DoorOpen, Trophy, Phone, ArrowRight, Check, Monitor, ChefHat, BrickWall, Building2, Users, Palette, MapPin, Copy, Navigation, Route, ExternalLink, Banknote, Compass, Landmark, Camera, Award, Drama, Medal, Mail, Wallet, ArrowUpRight,
 } from 'lucide-react';
 
 interface Props { name: string; class?: string; strokeWidth?: number }
@@ -12,7 +12,7 @@ const icons = {
   star: Star, cap: GraduationCap, doc: FileText, door: DoorOpen, trophy: Trophy, phone: Phone,
   arrow: ArrowRight, check: Check, computer: Monitor, chef: ChefHat, wall: BrickWall, building: Building2,
   users: Users, palette: Palette, pin: MapPin, copy: Copy, navigate: Navigation, route: Route, external: ExternalLink, cash: Banknote, compass: Compass,
-  drama: Drama, medal: Medal, landmark: Landmark, award: Award, mail: Mail, wallet: Wallet, 'arrow-up-right': ArrowUpRight,
+  camera: Camera, drama: Drama, medal: Medal, landmark: Landmark, award: Award, mail: Mail, wallet: Wallet, 'arrow-up-right': ArrowUpRight,
 } as const;
 const Cmp = icons[name as keyof typeof icons];
 ---

@@ -5,8 +5,11 @@ interface Props { name: string; size?: 'md' | 'sm'; tone?: 'light' | 'dark'; cla
 const { name, size = 'md', tone = 'light', class: cls = '' } = Astro.props;
 const box = size === 'md' ? 'h-11 w-11 rounded-lg' : 'h-9 w-9 rounded-md';
 const glyph = size === 'md' ? 'h-[22px] w-[22px]' : 'h-[18px] w-[18px]';
-const colour = tone === 'light' ? 'bg-tint-strong text-primary' : 'bg-on-primary/10 text-accent';
+// Fills on hover whenever the tile sits inside a `group` (linked card, contact row, footer row).
+const colour = tone === 'light'
+  ? 'bg-tint-strong text-primary group-hover:bg-primary group-hover:text-on-primary'
+  : 'bg-on-primary/10 text-accent group-hover:bg-accent group-hover:text-on-accent';
 ---
-<span class={`inline-grid shrink-0 place-items-center self-start ${box} ${colour} ${cls}`} aria-hidden="true">
+<span class={`inline-grid shrink-0 transition-colors duration-200 place-items-center self-start ${box} ${colour} ${cls}`} aria-hidden="true">
   <Icon name={name} class={glyph} strokeWidth={1.8} />
 </span>

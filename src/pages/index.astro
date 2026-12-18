@@ -8,7 +8,7 @@ import StatList from '../components/StatList.astro';
 import Process from '../components/Process.astro';
 import KcseChart from '../components/KcseChart.astro';
 import Figure from '../components/Figure.astro';
-import { site, stats, pathways, kcse, journey, boardingHighlight, beyondClass } from '../data/site';
+import { site, stats, pathways, kcse, journey, boardingHighlight, beyondClass, sections } from '../data/site';
 import { gallery, heroPhoto, campusStrip } from '../data/gallery';
 
 const latest = kcse[kcse.length - 1];
@@ -54,6 +54,14 @@ const strip = campusStrip.map((src) => gallery.find((g) => g.src === src)!).filt
       />
     </div>
   </section>
+
+  <Section title="Find what you need" class="!pb-4 md:!pb-6">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {sections.map((s) => (
+        <Card icon={s.icon} title={s.label} href={s.href} class={s.primary ? 'ring-2 ring-accent' : ''}>{s.text}</Card>
+      ))}
+    </div>
+  </Section>
 
   <Section title="Learning pathways" intro="Senior school under the Competency Based Education curriculum.">
     <div class="grid gap-4 md:grid-cols-3">

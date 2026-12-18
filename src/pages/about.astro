@@ -6,7 +6,7 @@ import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import StatList from '../components/StatList.astro';
 import KcseChart from '../components/KcseChart.astro';
-import { site, stats, facts, needs } from '../data/site';
+import { site, stats, facts, needs, identity } from '../data/site';
 import Figure from '../components/Figure.astro';
 import { principal } from '../data/principal';
 
@@ -49,10 +49,19 @@ const timeline = [
   <Section class="!pt-0"><StatList items={stats} /></Section>
   <Section class="!pt-0" title="School facts"><StatList items={facts} /></Section>
 
+  <Section class="!pt-0" title="Our motto, vision and mission">
+    <div class="grid gap-4 md:grid-cols-3">
+      <Card icon="star" title="Motto">{identity.motto}</Card>
+      <Card icon="compass" title="Vision">{identity.vision}</Card>
+      <Card icon="book" title="Mission">{identity.mission}</Card>
+    </div>
+  </Section>
+
   <Section id="principal" tint title="Message from the Principal">
     <div class="grid gap-8 md:grid-cols-[220px_1fr] md:items-start">
       <Figure src={principal.photo.src} alt={principal.photo.alt} width={principal.photo.width} height={principal.photo.height}
-        ratio="3/4" responsive={false} sizes="220px" position="50% 20%" class="max-w-[220px]" />
+        ratio="portrait-round" roundOnMobile responsive={false} sizes="(min-width: 768px) 220px, 176px" position="50% 18%"
+        class="mx-auto w-44 md:mx-0 md:w-auto md:max-w-[220px]" />
       <figure>
         <blockquote class="space-y-4 text-lg">
           {principal.message.map((m) => <p>{m}</p>)}

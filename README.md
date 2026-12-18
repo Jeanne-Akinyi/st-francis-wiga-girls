@@ -67,7 +67,7 @@ Other settings are in `src/data/site.ts`: `whatsapp`, `social` and `googleVerifi
 
 ## Common tasks
 
-**Add a download.** Put the PDF in `public/docs/` and add an entry (title, category, file) to `src/data/downloads.ts`.
+**Add a download.** Put the PDF in `public/docs/` (the combined admission pack was split with `scripts/split-school-pdf.py`) and add an entry (title, category, file) to `src/data/downloads.ts`.
 
 **Add or change a gallery photo.** Put the original in `public/images/originals/` (this folder is gitignored), add its name and blur regions to `scripts/optimize-images.mjs`, run `node scripts/optimize-images.mjs`, then add an entry to `src/data/gallery.ts`. Describe what is shown, never who.
 
@@ -84,4 +84,5 @@ Push to the main branch. Vercel runs `npm run build` and publishes `dist/`. No s
 - Phone number, confirmed in writing.
 - Privacy page approval. It states that photos are published with parental consent.
 - Migori directions: steps, fare, landmarks and road note.
-- Fees, uniform list, term dates and principal's message.
+- Term dates (the 2027 calendar was supplied by the school's team; confirm it against the school's own calendar) and the Principal's name.
+- The school's PDFs still say "Form", "KCPE" and "Secondary School", and the boarding list is headed "for 2026". Review before the 2027 intake.

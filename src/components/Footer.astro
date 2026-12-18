@@ -1,5 +1,6 @@
 ---
 import { site, nav } from '../data/site';
+import Icon from './Icon.astro';
 import IconTile from './IconTile.astro';
 import { mapsPinUrl } from '../lib/maps';
 const year = new Date().getFullYear();
@@ -10,37 +11,48 @@ const details = [
   { label: 'County', value: 'Migori County' },
   { label: 'KNEC code', value: site.knec },
 ];
+const row = 'group -mx-1.5 flex items-start gap-3 rounded-lg p-1.5 transition-colors hover:bg-on-primary/10 hover:text-on-primary';
 const heading = 'text-sm font-semibold uppercase tracking-wide text-on-primary';
 ---
-<footer class="focus-on-dark bg-ink text-on-dark">
+<footer class="focus-on-dark border-t-4 border-accent bg-ink text-on-dark">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:grid-cols-2 lg:grid-cols-[1.3fr_1.3fr_1fr_1fr]">
     <div>
-      <span class="inline-block rounded-xl bg-surface p-2">
-        <img src="/images/badge.png" alt="St. Francis Wiga Girls badge" width="68" height="60" loading="lazy" decoding="async" class="h-14 w-auto object-contain" />
-      </span>
+      <a href="/" class="inline-block rounded-xl bg-surface p-2 transition hover:-translate-y-0.5 hover:shadow-lg" aria-label={`${site.name} home`}>
+        <img src="/images/badge.png" alt="" width="68" height="60" loading="lazy" decoding="async" class="h-14 w-auto object-contain" />
+      </a>
       <p class="mt-4 font-display text-lg font-bold text-on-primary">{site.name}</p>
       <p class="mt-1">{site.tagline}</p>
     </div>
 
     <div>
       <p class={heading}>Contact</p>
-      <ul class="mt-4 space-y-3">
-        <li class="flex items-start gap-3">
-          <IconTile name="pin" size="sm" tone="dark" />
-          <span class="pt-1.5">{site.location}
-            <a href={mapsPinUrl(site.map.lat, site.map.lng)} target="_blank" rel="noopener" class="block underline hover:text-on-primary">Open in Google Maps</a>
-            <a href="/contact#find-us" class="block underline hover:text-on-primary">How to get here</a></span>
+      <ul class="mt-4 space-y-1">
+        <li>
+          <a href={mapsPinUrl(site.map.lat, site.map.lng)} target="_blank" rel="noopener" class={row}>
+            <IconTile name="pin" size="sm" tone="dark" />
+            <span class="pt-1.5">{site.location}<span class="block text-xs opacity-80">Open in Google Maps</span></span>
+          </a>
         </li>
-        <li class="flex items-start gap-3"><IconTile name="building" size="sm" tone="dark" /><span class="pt-1.5">{site.poBox}</span></li>
-        {site.phone && <li class="flex items-start gap-3"><IconTile name="phone" size="sm" tone="dark" /><a href={`tel:${tel}`} class="pt-1.5 underline hover:text-on-primary">{site.phone}</a></li>}
-        <li class="flex items-start gap-3"><IconTile name="mail" size="sm" tone="dark" /><a href={`mailto:${site.email}`} class="break-all pt-1.5 underline hover:text-on-primary">{site.email}</a></li>
+        <li>
+          <a href="/contact#find-us" class={row}>
+            <IconTile name="arrow-up-right" size="sm" tone="dark" />
+            <span class="pt-1.5">How to get here</span>
+          </a>
+        </li>
+        <li class="-mx-1.5 flex items-start gap-3 p-1.5"><IconTile name="building" size="sm" tone="dark" /><span class="pt-1.5">{site.poBox}</span></li>
+        {site.phone && <li><a href={`tel:${tel}`} class={row}><IconTile name="phone" size="sm" tone="dark" /><span class="pt-1.5">{site.phone}</span></a></li>}
+        <li><a href={`mailto:${site.email}`} class={row}><IconTile name="mail" size="sm" tone="dark" /><span class="break-all pt-1.5">{site.email}</span></a></li>
       </ul>
     </div>
 
     <nav aria-label="Footer">
       <p class={heading}>Quick links</p>
       <ul class="mt-4 space-y-0.5">
-        {nav.map((n) => <li><a href={n.href} class="hover:text-on-primary hover:underline">{n.label}</a></li>)}
+        {nav.map((n) => (
+          <li><a href={n.href} class="group inline-flex items-center gap-1.5 py-1.5 transition-all duration-150 hover:translate-x-1 hover:text-on-primary">
+            <Icon name={n.icon} class="h-4 w-4 shrink-0 opacity-60 transition group-hover:text-accent group-hover:opacity-100" />{n.label}
+          </a></li>
+        ))}
       </ul>
     </nav>
 
@@ -54,9 +66,12 @@ const heading = 'text-sm font-semibold uppercase tracking-wide text-on-primary';
     </div>
   </div>
   <div class="border-t border-on-primary/15">
-    <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} {site.name}. All rights reserved.</p>
-      <p>{site.location} · <a href="/privacy" class="underline hover:text-on-primary">Privacy policy</a></p>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <a href="/privacy" class="py-1 underline transition-colors hover:text-on-primary hover:no-underline">Privacy policy</a>
+        <a href="#top" class="inline-flex items-center gap-1 rounded-md border border-on-primary/25 px-2.5 py-1.5 font-semibold transition hover:border-accent hover:bg-accent hover:text-on-accent">Back to top <span aria-hidden="true">↑</span></a>
+      </p>
     </div>
   </div>
 </footer>

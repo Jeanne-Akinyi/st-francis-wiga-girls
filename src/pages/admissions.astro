@@ -5,18 +5,23 @@ import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
 import Callout from '../components/Callout.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
 import Figure from '../components/Figure.astro';
+import { site } from '../data/site';
+import { calendar } from '../data/calendar';
+import { documents, generalRequirements, boardingRequirements, personalItems, uniform, fees } from '../data/admissions';
 
-// TODO: confirm every item below with the school before launch
-const documents = [
-  'Admission / placement letter',
-  'KJSEA result slip (or assessment report)',
-  'Copy of birth certificate',
-  'Recent passport-size photographs',
-  'Transfer or leaving documents from the previous school (if any)',
+const ksh = (n: number) => `KSh ${n.toLocaleString('en-KE')}`;
+const table = 'table-stack w-full text-left text-sm';
+const plainTable = 'w-full text-left text-sm'; // 3 columns fit a phone, so no stacking
+const th = 'px-4 py-3 font-semibold text-ink';
+const thU = 'px-3 py-2.5 font-semibold text-ink sm:px-4 sm:py-3';
+const td = 'px-4 py-3';
+const tdU = 'px-3 py-2.5 sm:px-4 sm:py-3';
+const lists = [
+  { title: 'General requirements', note: 'All items are mandatory on the reporting day.', items: generalRequirements },
+  { title: 'Boarding requirements', note: 'For boarders.', items: boardingRequirements },
+  { title: 'Personal items', note: 'For boarders.', items: personalItems },
 ];
-const boardingList: string[] = []; // TODO: boarding requirements (bedding, uniform, etc.) from the school
 ---
 <Base title="Admissions" description={`Grade 10 admissions, day and boarding options at ${site.name}.`}>
   <PageHeader title="Admissions">
@@ -33,12 +38,17 @@ const boardingList: string[] = []; // TODO: boarding requirements (bedding, unif
           <li>Choose boarding or day schooling when reporting (or contact us first).</li>
           <li>Transfers and late admissions: contact the school office for availability.</li>
         </ol>
-        <p class="mt-4 text-xs text-muted">For dates and reporting instructions, please contact the school.</p>
+        <p class="mt-4 text-xs text-muted">Term dates are below. For your reporting date, please contact the school.</p>
       </div>
       <div>
         <h2 class="text-2xl font-bold md:text-3xl">Documents to bring</h2>
-        <ul class="mt-5 space-y-2">
-          {documents.map((d) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-primary" />{d}</li>)}
+        <ul class="mt-5 space-y-3">
+          {documents.map((d) => (
+            <li class="flex gap-2">
+              <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-primary" />
+              <span>{d.text}{d.file && <> (<a href={d.file} download class="font-semibold text-primary-strong underline">download {d.fileLabel?.toLowerCase()}, PDF</a>)</>}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
@@ -48,12 +58,59 @@ const boardingList: string[] = []; // TODO: boarding requirements (bedding, unif
     <div class="grid gap-4 md:grid-cols-2">
       <Card icon="bed" title="Boarding">
         <p>Most of our learners board. A 200-capacity dormitory is in use and a second is under construction, giving girls a safe, supervised environment to study.</p>
-        {boardingList.length > 0 && <ul class="mt-3 list-disc pl-5">{boardingList.map((b) => <li>{b}</li>)}</ul>}
       </Card>
       <Card icon="door" title="Day schooling">
         <p>Day scholars attend the full school programme and return home daily. Contact us to confirm places and arrangements.</p>
       </Card>
     </div>
+  </Section>
+
+  <Section id="calendar" title={calendar.title} intro="Term dates for the year.">
+    <div class="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
+      <table class={table}>
+        <caption class="sr-only">{calendar.title}: opening and closing dates for each term, half-term and holiday</caption>
+        <thead class="border-b border-line bg-tint"><tr><th scope="col" class={th}>Period</th><th scope="col" class={th}>Opening / start</th><th scope="col" class={th}>Closing / end</th><th scope="col" class={th}>Duration</th></tr></thead>
+        <tbody class="divide-y divide-line">
+          {calendar.rows.map((r) => (
+            <tr class={r.term ? 'bg-surface' : 'bg-tint/60 text-muted'}>
+              <th scope="row" class={`${td} ${r.term ? 'font-semibold text-ink' : 'font-normal'}`}>{r.period}</th>
+              <td class={td} data-label="Opening / start">{r.start}</td><td class={td} data-label="Closing / end">{r.end}</td><td class={td} data-label="Duration">{r.duration}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 max-w-2xl text-sm">{calendar.note}</p>
+  </Section>
+
+  <Section tint title="What to bring" intro="From the school’s reporting requirements.">
+    <div class="grid gap-4 lg:grid-cols-3">
+      {lists.map((l) => (
+        <div class="rounded-xl border border-line bg-surface p-5 shadow-sm">
+          <h3 class="text-lg font-semibold">{l.title}</h3>
+          <p class="mt-1 text-xs text-muted">{l.note}</p>
+          <ul class="mt-3 space-y-1.5 text-sm">
+            {l.items.map((i) => <li class="flex gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />{i}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="mt-4 text-sm"><a href="/docs/reporting-requirements-2027.pdf" download class="font-semibold text-primary-strong underline">Download the full list (PDF)</a></p>
+  </Section>
+
+  <Section title="School uniform" intro={`${uniform.note} Prices are in Kenya shillings.`}>
+    <div class="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
+      <table class={plainTable}>
+        <thead class="border-b border-line bg-tint"><tr><th scope="col" class={thU}>Item</th><th scope="col" class={thU}>Boarders</th><th scope="col" class={thU}>Day scholars</th></tr></thead>
+        <tbody class="divide-y divide-line">
+          {uniform.items.map((u) => (
+            <tr><th scope="row" class={`${tdU} font-normal`}>{u.name}</th><td class={tdU} data-label="Boarders">{u.boarding === null ? '–' : ksh(u.boarding)}</td><td class={tdU} data-label="Day scholars">{u.day === null ? '–' : ksh(u.day)}</td></tr>
+          ))}
+        </tbody>
+        <tfoot class="border-t border-line bg-tint font-semibold text-ink"><tr><th scope="row" class={tdU}>Total</th><td class={tdU} data-label="Boarders">{ksh(uniform.totals.boarding)}</td><td class={tdU} data-label="Day scholars">{ksh(uniform.totals.day)}</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="mt-4 text-sm"><a href={uniform.file} download class="font-semibold text-primary-strong underline">Download uniform requirements (PDF)</a></p>
   </Section>
 
   <Section>
@@ -63,10 +120,18 @@ const boardingList: string[] = []; // TODO: boarding requirements (bedding, unif
     </Callout>
   </Section>
 
-  <Section class="!pt-0" title="Fees">
-    <p class="max-w-2xl">
-      Fee details follow Government guidelines for public senior schools. Download the current fee structure from our
-      <a class="text-primary-strong underline" href="/downloads">Downloads</a> page or call {site.phone}.
-    </p>
+  <Section class="!pt-0" title={`Fees ${fees.year}`} intro="Parents’ levy per term, in Kenya shillings.">
+    <div class="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
+      <table class={table}>
+        <thead class="border-b border-line bg-tint"><tr><th scope="col" class={th}></th><th scope="col" class={th}>Term 1</th><th scope="col" class={th}>Term 2</th><th scope="col" class={th}>Term 3</th><th scope="col" class={th}>Year</th></tr></thead>
+        <tbody class="divide-y divide-line">
+          {fees.rows.map((r) => (
+            <tr><th scope="row" class={`${td} font-semibold text-ink`}>{r.who}</th>{r.terms.map((t, i) => <td class={td} data-label={`Term ${i + 1}`}>{ksh(t)}</td>)}<td class={`${td} font-semibold text-ink`} data-label="Year">{ksh(r.total)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 max-w-2xl text-sm">{fees.note}</p>
+    <p class="mt-2 text-sm"><a href={fees.file} download class="font-semibold text-primary-strong underline">Download the full fee structure (PDF)</a></p>
   </Section>
 </Base>

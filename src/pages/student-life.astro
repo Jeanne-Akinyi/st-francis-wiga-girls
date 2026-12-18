@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
+import Callout from '../components/Callout.astro';
 import { site } from '../data/site';
 import Figure from '../components/Figure.astro';
 
@@ -22,6 +23,13 @@ const clubs: string[] = [];
     <div class="grid gap-4 md:grid-cols-2">
       {blocks.map((b) => <Card level="h2" icon={b.icon} title={b.title}>{b.text}</Card>)}
     </div>
+  </Section>
+
+  <Section class="!pt-0">
+    <Callout icon="doc">
+      <strong class="text-ink">School rules and regulations.</strong> Conduct, uniform, boarding, games, punctuality and language policy.
+      <a href="/docs/school-rules-and-regulations.pdf" download class="font-semibold text-primary-strong underline">Download (PDF)</a>
+    </Callout>
   </Section>
 
   <Section class="!pt-0">

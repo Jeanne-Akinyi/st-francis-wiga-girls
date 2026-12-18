@@ -47,14 +47,25 @@ export const facts = [
 ];
 
 export const nav = [
-  { href: '/about', label: 'About' },
-  { href: '/admissions', label: 'Admissions' },
-  { href: '/academics', label: 'Academics' },
-  { href: '/student-life', label: 'Student Life' },
-  { href: '/gallery', label: 'Gallery' },
-  { href: '/downloads', label: 'Downloads' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/about', label: 'About', icon: 'building' },
+  { href: '/admissions', label: 'Admissions', icon: 'cap' },
+  { href: '/academics', label: 'Academics', icon: 'book' },
+  { href: '/student-life', label: 'Student Life', icon: 'users' },
+  { href: '/gallery', label: 'Gallery', icon: 'camera' },
+  { href: '/downloads', label: 'Downloads', icon: 'doc' },
+  { href: '/contact', label: 'Contact', icon: 'pin' },
 ].filter((n) => n.href !== '/downloads' || downloads.length > 0); // empty means hidden
+
+// Homepage "find what you need" tiles. A tile only shows if its page is in `nav` (so Downloads hides while empty).
+export const sections = [
+  { href: '/admissions', label: 'Admissions', icon: 'cap', text: 'How to join, what to bring, uniform, fees and term dates.', primary: true },
+  { href: '/academics', label: 'Academics', icon: 'book', text: 'Learning pathways and KCSE results.' },
+  { href: '/student-life', label: 'Student life', icon: 'users', text: 'Boarding, day schooling, music, science and school rules.' },
+  { href: '/about', label: 'About us', icon: 'building', text: 'Our story, motto, vision and mission, and the Principal’s message.' },
+  { href: '/gallery', label: 'Gallery', icon: 'camera', text: 'Photos from around the school.' },
+  { href: '/downloads', label: 'Downloads', icon: 'doc', text: 'Fee structure, forms, uniform list and school rules.' },
+  { href: '/contact', label: 'Contact and directions', icon: 'pin', text: 'Phone, email and how to get to the school.' },
+].filter((s) => nav.some((n) => n.href === s.href));
 
 export const pathways = [
   { title: 'STEM', icon: 'flask', text: 'Pure and applied sciences, mathematics and technology.' },
@@ -92,4 +103,11 @@ export const beyondClass = {
     { icon: 'flask', label: 'National science fair', note: '2026' },
     { icon: 'music', label: 'Regional music qualifiers', note: '2026' },
   ],
+};
+
+// School identity, from the school's own documents
+export const identity = {
+  motto: 'Aspire for Excellence',
+  vision: 'To develop a holistic girl.',
+  mission: 'To provide quality education through effective teaching and nurturing of girls’ values and competence.',
 };
