@@ -2,7 +2,7 @@
 
 Public website for St. Francis Wiga Girls Senior School, Migori, Kenya: admissions, academics, student life, gallery, downloads, contact and directions.
 
-Live site: https://www.wigagirls.co.ke
+Live site: https://www.wigagirls.sc.ke
 
 ## Tech stack and why
 

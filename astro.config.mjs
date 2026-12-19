@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://www.wigagirls.co.ke',
+  site: 'https://www.wigagirls.sc.ke',
   vite: { plugins: [tailwindcss()] },
   // The News page was removed at the Principal's request: send old links to the homepage.
   redirects: { '/news': '/', '/news/kcse-2025-improvement': '/' },

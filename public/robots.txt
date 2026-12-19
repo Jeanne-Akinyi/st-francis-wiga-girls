@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.wigagirls.co.ke/sitemap-index.xml
+Sitemap: https://www.wigagirls.sc.ke/sitemap-index.xml
