@@ -47,6 +47,7 @@ export const facts = [
 ];
 
 export const nav = [
+  { href: '/', label: 'Home', icon: 'home' },
   { href: '/about', label: 'About', icon: 'building' },
   { href: '/admissions', label: 'Admissions', icon: 'cap' },
   { href: '/academics', label: 'Academics', icon: 'book' },
