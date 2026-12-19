@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Announcement from '../components/Announcement.astro';
 import { Font } from 'astro:assets';
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -109,6 +110,8 @@ const graph = [
     {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
     {/* Vercel Web Analytics: cookie-free. Also enable Web Analytics in the Vercel project (Analytics tab). */}
     <Analytics />
+    {/* Vercel Speed Insights: real-user page speed (Core Web Vitals). Also enable Speed Insights in the Vercel project. */}
+    <SpeedInsights />
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2 focus:bg-surface">Skip to content</a>
