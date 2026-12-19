@@ -11,6 +11,7 @@
   --color-brand-100: #dbe6fe;
   --color-brand-200: #bfd1fd;
   --color-brand-300: #8fadf8;
+  --color-brand-400: #6384e0; /* 3.5:1 on white: decorative large numerals (WCAG AA large text needs 3:1) */
   --color-brand-600: #2346b8;
   --color-brand-700: #1b3796;
   --color-brand-800: #152a75;

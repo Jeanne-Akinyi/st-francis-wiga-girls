@@ -62,6 +62,8 @@ for (const [file, name] of Object.entries(photos)) {
 // Badge: keep as PNG, trim to a clean square on white for icons
 const badgeSrc = path.join(orig, 'badge-source.png');
 await sharp(badgeSrc).png({ compressionLevel: 9 }).toFile(`${dir}/badge.png`);
+// Small WebP for the header/footer (displayed ~45-62px wide; badge.png stays for schema.org logo and the og card)
+await sharp(badgeSrc).resize({ height: 120 }).webp({ quality: 82, alphaQuality: 90 }).toFile(`${dir}/badge-136.webp`);
 const icon = (size, file, pad) =>
   sharp(badgeSrc)
     .resize(size - pad * 2, size - pad * 2, { fit: 'contain', background: '#ffffff' })

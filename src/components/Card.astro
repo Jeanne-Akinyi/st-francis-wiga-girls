@@ -12,7 +12,7 @@ const top = Boolean(icon || numeral);
   {top && (
     <div class="flex items-start justify-between gap-4">
       {icon ? <IconTile name={icon} /> : <span></span>}
-      {numeral && <span class="font-display text-5xl font-bold leading-none text-brand-200" aria-hidden="true">{numeral}</span>}
+      {numeral && <span class="font-display text-5xl font-bold leading-none text-brand-400" aria-hidden="true">{numeral}</span>}
     </div>
   )}
   {numeral && <span class="mt-4 block h-1 w-10 rounded-full bg-accent" aria-hidden="true"></span>}

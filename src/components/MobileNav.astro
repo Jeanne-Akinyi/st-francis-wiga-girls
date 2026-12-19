@@ -1,0 +1,91 @@
+---
+// Mobile menu: a native <dialog> (Esc, focus trap and backdrop come from the browser) plus a ~300-byte script.
+// No React/Radix is shipped to visitors; icons render to static SVG at build time.
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { href: string; label: string; icon?: string }[];
+  current: string;
+  phone?: string;
+  school: string;
+}
+const { items, current, phone, school } = Astro.props;
+const isCurrent = (href: string) => current === href || (href !== '/' && current.startsWith(`${href}/`));
+const link = 'flex min-h-12 items-center justify-center rounded-md px-4';
+---
+<button
+  type="button" data-open-nav aria-label="Open menu" aria-haspopup="dialog"
+  class="flex h-10 min-w-10 items-center justify-center gap-2 rounded-md border border-field px-2.5 text-sm font-medium text-ink transition-colors hover:border-primary hover:bg-tint hover:text-primary active:bg-tint-strong"
+>
+  <Icon name="menu" class="h-5 w-5" />
+  <span class="hidden min-[430px]:inline">Menu</span>
+</button>
+
+<dialog
+  id="mobile-nav" aria-labelledby="mobile-nav-title"
+  class="m-0 ml-auto h-full max-h-none w-[88%] max-w-sm flex-col bg-surface p-0 text-body shadow-2xl open:flex open:animate-[slide-in_.25s_ease-out] backdrop:bg-ink/50 backdrop:backdrop-blur-sm"
+>
+  <div class="relative border-b border-line py-4 pl-5 pr-16">
+    <p id="mobile-nav-title" class="font-display text-lg font-bold text-ink">{school}</p>
+    <p class="text-sm text-muted">Navigate the site</p>
+    <button type="button" data-close-nav aria-label="Close menu" class="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-md text-ink hover:bg-tint">
+      <Icon name="close" class="h-6 w-6" />
+    </button>
+  </div>
+  <nav class="flex-1 overflow-y-auto px-3 py-3" aria-label="Mobile">
+    <ul class="space-y-1">
+      {items.map((n) => {
+        const active = isCurrent(n.href);
+        return (
+          <li>
+            <a
+              href={n.href} aria-current={active ? 'page' : undefined}
+              class:list={[
+                'group flex min-h-12 items-center gap-3 rounded-lg px-2 text-base transition-all duration-150 hover:translate-x-0.5 hover:bg-tint active:bg-tint-strong',
+                active ? 'bg-tint font-semibold text-primary-strong' : 'text-body hover:text-ink',
+              ]}
+            >
+              {n.icon && (
+                <span
+                  class:list={[
+                    'grid h-9 w-9 shrink-0 place-items-center rounded-md transition-colors duration-150',
+                    active ? 'bg-primary text-on-primary' : 'bg-tint-strong text-primary group-hover:bg-primary group-hover:text-on-primary',
+                  ]}
+                >
+                  <Icon name={n.icon} class="h-[18px] w-[18px]" strokeWidth={1.8} />
+                </span>
+              )}
+              <span class="flex-1">{n.label}</span>
+              <Icon name="chevron" class="h-4 w-4 text-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+  <div class="space-y-2 border-t border-line p-4">
+    <a href="/admissions" class:list={[link, 'bg-accent font-semibold text-on-accent shadow-sm transition hover:-translate-y-px hover:shadow-md hover:brightness-95']}>Admissions</a>
+    {phone ? (
+      <a href={`tel:${phone.replace(/\s/g, '')}`} class:list={[link, 'border border-field font-medium text-ink transition-colors hover:border-primary hover:bg-tint']}>Call {phone}</a>
+    ) : (
+      <a href="/contact" class:list={[link, 'border border-field font-medium text-ink transition-colors hover:border-primary hover:bg-tint']}>Contact us</a>
+    )}
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('mobile-nav') as HTMLDialogElement | null;
+  const opener = document.querySelector('[data-open-nav]');
+  if (dialog && opener) {
+    opener.addEventListener('click', () => {
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    });
+    // Close on the X button, on a tap outside the panel (the backdrop is the <dialog> itself), or on Esc (native).
+    dialog.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === dialog || t.closest('[data-close-nav]')) dialog.close();
+    });
+    dialog.addEventListener('close', () => { document.body.style.overflow = ''; });
+  }
+</script>
