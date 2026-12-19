@@ -1,49 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
 import { gallery, galleryIntro, galleryNote } from '../data/gallery';
+import { srcset } from '../lib/photo';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
-import Figure from '../components/Figure.astro';
 import IconTile from '../components/IconTile.astro';
 
-const sizesFor = (i: number) => i === 0
-  ? '(min-width: 1024px) 66vw, 100vw'
-  : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
-const noteClass = 'items-start gap-4 rounded-xl border border-line bg-tint p-4 text-sm';
+// Group photos by album, in order of first appearance.
+const groups = [...new Set(gallery.map((g) => g.album ?? 'Photos'))].map((title) => ({
+  title,
+  items: gallery.filter((g) => (g.album ?? 'Photos') === title),
+}));
+
+// Mosaic layout. A 4-column grid of fixed-height rows; each tile gets a span by its position in the group.
+// The 9-tile cycle fills 4 rows exactly: big 2x2 + two wide, then 1+1+wide, then wide+1+1. A group of 3 is the first block.
+// Literal class names so Tailwind can see them.
+const tiles = [
+  { cls: 'col-span-2 row-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
+  { cls: 'col-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
+  { cls: 'col-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
+  { cls: '', sizes: '(min-width: 768px) 25vw, 50vw' },
+  { cls: '', sizes: '(min-width: 768px) 25vw, 50vw' },
+  { cls: 'col-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
+  { cls: 'col-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
+  { cls: '', sizes: '(min-width: 768px) 25vw, 50vw' },
+  { cls: '', sizes: '(min-width: 768px) 25vw, 50vw' },
+];
+const noteClass = 'flex items-start gap-4 rounded-xl border border-line bg-tint p-4 text-sm';
 ---
 <Base title="Gallery" description="Photos from life at St. Francis Wiga Girls Senior School.">
   <PageHeader title="Gallery">{galleryIntro}</PageHeader>
-  <Section>
-    {gallery.length === 0 && <p class="text-muted">Photos coming soon.</p>}
-    <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-      {gallery.map((g, i) => {
-        const figure = (
-          <Figure
-            src={g.src} alt={g.alt} width={g.width} height={g.height}
-            caption={g.caption} label={g.album} position={g.position}
-            href={g.src} newTab
-            ratio={i === 0 ? '16/10' : '4/3'}
-            class={i === 0 ? 'sm:col-span-2' : ''}
-            sizes={sizesFor(i)}
-          />
-        );
-        // Desktop: the privacy note sits under the second photo, filling the space beside the taller featured image.
-        return i === 1 ? (
-          <div class="space-y-5">
-            {figure}
-            <aside class={`hidden lg:flex ${noteClass}`}>
-              <IconTile name="shield" size="sm" />
-              <p class="pt-1.5">{galleryNote} <a href="/privacy" class="font-semibold text-primary-strong underline">Privacy policy</a></p>
-            </aside>
-          </div>
-        ) : figure;
-      })}
-      {gallery.length > 0 && (
-        <aside class={`flex self-start sm:col-span-1 lg:hidden ${noteClass}`}>
-          <IconTile name="shield" size="sm" />
-          <p class="pt-1.5">{galleryNote} <a href="/privacy" class="font-semibold text-primary-strong underline">Privacy policy</a></p>
-        </aside>
-      )}
-    </div>
-  </Section>
+  {gallery.length === 0 && <Section><p class="text-muted">Photos coming soon.</p></Section>}
+  {groups.map((group, gi) => (
+    <Section title={group.title} class={gi > 0 ? '!pt-0' : ''}>
+      <div class="grid grid-flow-dense auto-rows-[8.5rem] grid-cols-2 gap-3 md:grid-cols-4 sm:auto-rows-[11rem] md:gap-4 md:auto-rows-[11.5rem] lg:auto-rows-[12.5rem]">
+        {group.items.map((g, i) => {
+          const t = tiles[i % tiles.length];
+          return (
+            <a
+              href={g.src} target="_blank" rel="noopener"
+              class:list={['group relative block overflow-hidden rounded-xl bg-tint-strong shadow-sm ring-1 ring-ink/10 focus-visible:outline-offset-4', t.cls]}
+            >
+              <img
+                src={g.src} srcset={srcset(g.src, g.width)} sizes={t.sizes}
+                alt={g.alt} width={g.width} height={g.height}
+                loading={gi === 0 && i < 3 ? 'eager' : 'lazy'} decoding="async"
+                style={g.position ? `object-position:${g.position}` : undefined}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/40 to-transparent px-3 pb-2.5 pt-8 text-sm font-medium text-on-primary">
+                {g.caption}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </Section>
+  ))}
+  {gallery.length > 0 && (
+    <Section class="!pt-0">
+      <aside class={noteClass}>
+        <IconTile name="shield" size="sm" />
+        <p class="pt-1.5">{galleryNote} <a href="/privacy" class="font-semibold text-primary-strong underline">Privacy policy</a></p>
+      </aside>
+    </Section>
+  )}
 </Base>

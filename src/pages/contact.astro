@@ -8,7 +8,6 @@ import Figure from '../components/Figure.astro';
 import HowToGetHere from '../components/HowToGetHere.astro';
 import { site } from '../data/site';
 import { mapsPinUrl } from '../lib/maps';
-import { heroPhoto } from '../data/gallery';
 const tel = site.phone.replace(/\s/g, '');
 const map = mapsPinUrl(site.map.lat, site.map.lng);
 const rows = [
@@ -54,7 +53,7 @@ const live = 'transition duration-200 hover:-translate-y-0.5 hover:border-primar
           {site.whatsapp && <Button href={`https://wa.me/${site.whatsapp}`} external variant="secondary">Chat on WhatsApp</Button>}
         </div>
       </div>
-      <Figure src={heroPhoto.src} alt="The administration block at St. Francis Wiga Girls" width={1024} height={768} ratio="4/3" sizes="(min-width: 1024px) 40vw, 100vw" position={heroPhoto.position} caption="The administration block, where new learners report" />
+      <Figure src="/images/admin-block.webp" alt="The administration block at St. Francis Wiga Girls" width={1600} height={1200} ratio="4/3" sizes="(min-width: 1024px) 40vw, 100vw" position="50% 55%" caption="The administration block, where new learners report" />
     </div>
   </Section>
 

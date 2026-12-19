@@ -9,14 +9,14 @@ const orig = `${dir}/originals`;
 
 // Cultural festival group photo (1280x716): full frame, three sizes for srcset
 const festival = sharp(path.join(orig, 'cultural-pic1.jpg'));
-await festival.clone().webp({ quality: 70 }).toFile(`${dir}/cultural-festival.webp`);
-for (const w of [640, 1024]) await festival.clone().resize({ width: w }).webp({ quality: 70 }).toFile(`${dir}/cultural-festival-${w}.webp`);
+await festival.clone().webp({ quality: 70 }).toFile(`${dir}/cultural-festival-1.webp`);
+for (const w of [640, 1024]) await festival.clone().resize({ width: w }).webp({ quality: 70 }).toFile(`${dir}/cultural-festival-1-${w}.webp`);
 
 // Principal portrait (716x1280): crop [left, top, width, height] to head and shoulders, 3:4
 const crop = { left: 195, top: 60, width: 375, height: 500 };
 const out = await sharp(path.join(orig, 'principal-pic.jpg')).extract(crop).webp({ quality: 80 }).toFile(`${dir}/principal.webp`);
 console.log('principal.webp', `${out.width}x${out.height}`);
-console.log('cultural-festival.webp written');
+console.log('cultural-festival-1.webp written');
 
 // Administration block: the seated person and table were removed (retouched) with scripts/retouch-admin-block.py, so no blur is needed.
 const admin = sharp(path.join(orig, 'admin-block-retouched.png'));

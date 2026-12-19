@@ -1,10 +1,10 @@
-import { Menu, Building2, GraduationCap, BookOpen, Users, Camera, FileText, MapPin, ChevronRight, type LucideIcon } from 'lucide-react';
+import { Menu, House, Building2, GraduationCap, BookOpen, Users, Camera, FileText, MapPin, ChevronRight, type LucideIcon } from 'lucide-react';
 import { Sheet, SheetTrigger, SheetClose, SheetContent, SheetTitle, SheetDescription } from './ui/sheet';
 import { cn } from '../lib/utils';
 
 // Icon names come from the nav data in src/data/site.ts
 const icons: Record<string, LucideIcon> = {
-  building: Building2, cap: GraduationCap, book: BookOpen, users: Users, camera: Camera, doc: FileText, pin: MapPin,
+  home: House, building: Building2, cap: GraduationCap, book: BookOpen, users: Users, camera: Camera, doc: FileText, pin: MapPin,
 };
 
 interface Props {
@@ -15,7 +15,7 @@ interface Props {
 }
 
 export default function MobileNav({ items, current, phone, school }: Props) {
-  const isCurrent = (href: string) => current === href || current.startsWith(`${href}/`);
+  const isCurrent = (href: string) => current === href || href !== '/' && current.startsWith(`${href}/`);
   return (
     <Sheet>
       <SheetTrigger
