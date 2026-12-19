@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Announcement from '../components/Announcement.astro';
 import { Font } from 'astro:assets';
+import Analytics from '@vercel/analytics/astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -106,8 +107,8 @@ const graph = [
     <meta name="twitter:image" content={ogImage} />
     {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
     {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
-    {/* Privacy-friendly, cookie-free Vercel Web Analytics. Opt-in: enable Web Analytics in the Vercel project, then set PUBLIC_VERCEL_ANALYTICS=true. */}
-    {import.meta.env.PROD && import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true' && <script defer src="/_vercel/insights/script.js"></script>}
+    {/* Vercel Web Analytics: cookie-free. Also enable Web Analytics in the Vercel project (Analytics tab). */}
+    <Analytics />
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2 focus:bg-surface">Skip to content</a>
