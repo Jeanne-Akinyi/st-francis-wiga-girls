@@ -28,7 +28,7 @@ export const site = {
   social: { facebook: '', youtube: '' },
   // Browser toolbar colour. A <meta> tag cannot use CSS variables, so keep this equal to --color-ink in global.css.
   themeColor: '#0f1f5c',
-  googleVerification: '', // TODO paste the token from Google Search Console (HTML tag method)
+  googleVerification: '', // Intentionally empty: Search Console is verified via public/google9b280209290b2b8f.html (do not delete or rename it)
 };
 
 export const stats = [

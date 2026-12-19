@@ -76,19 +76,4 @@ await icon(180, 'public/apple-touch-icon.png', 12);
 const b = await sharp(`${dir}/badge.png`).metadata();
 console.log('badge.png', `${b.width}x${b.height}`);
 
-// Social share card (1200x630): royal-blue gradient, badge on a white chip, school name in cream
-const W = 1200, H = 630;
-const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1f5c"/><stop offset="1" stop-color="#2346b8"/></linearGradient>
-  <pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity=".14"/></pattern></defs>
-  <rect width="100%" height="100%" fill="url(#g)"/><rect width="100%" height="100%" fill="url(#d)"/>
-  <rect x="0" y="${H - 14}" width="${W}" height="14" fill="#f5efe0"/>
-  <rect x="80" y="80" width="300" height="300" rx="28" fill="#ffffff"/>
-  <text x="430" y="190" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#f5efe0">St. Francis Wiga</text>
-  <text x="430" y="265" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#f5efe0">Girls Senior School</text>
-  <text x="430" y="330" font-family="Arial, sans-serif" font-size="32" fill="#dbe6fe">Aspire for Excellence</text>
-  <text x="430" y="380" font-family="Arial, sans-serif" font-size="26" fill="#bfd1fd">Boarding &amp; Day · Suna West, Migori County</text>
-</svg>`);
-const badgeBuf = await sharp(badgeSrc).resize(260, 260, { fit: 'contain', background: '#ffffff' }).flatten({ background: '#ffffff' }).png().toBuffer();
-await sharp(bg).composite([{ input: badgeBuf, left: 100, top: 100 }]).png({ compressionLevel: 9 }).toFile(`${dir}/og-default.png`);
-console.log('og-default.png written');
+// The social share card (public/images/og-default.jpg) is built by scripts/make-og-card.mjs
