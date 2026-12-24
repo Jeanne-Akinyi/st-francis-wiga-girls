@@ -44,7 +44,7 @@ export const personalItems = [
   'Shoe polish and shoe brush',
   'Mosquito net (a must)',
   'Enough toilet paper rolls',
-  'At least 3 braziers or tops (strictly black or white)',
+  'At least 3 bras or tops (strictly black or white)',
   'Toothbrush and toothpaste',
   'At least 6 pants',
   'Comb',

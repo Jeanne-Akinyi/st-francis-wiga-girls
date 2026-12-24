@@ -101,6 +101,7 @@ const lists = [
   <Section title="School uniform" intro={`${uniform.note} Prices are in Kenya shillings.`}>
     <div class="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
       <table class={plainTable}>
+        <caption class="sr-only">School uniform items and prices for boarders and day scholars, in Kenya shillings</caption>
         <thead class="border-b border-line bg-tint"><tr><th scope="col" class={thU}>Item</th><th scope="col" class={thU}>Boarders</th><th scope="col" class={thU}>Day scholars</th></tr></thead>
         <tbody class="divide-y divide-line">
           {uniform.items.map((u) => (
@@ -123,6 +124,7 @@ const lists = [
   <Section class="!pt-0" title={`Fees ${fees.year}`} intro="Parents’ levy per term, in Kenya shillings.">
     <div class="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
       <table class={table}>
+        <caption class="sr-only">Fees {fees.year}: parents’ levy per term for day scholars and boarders, in Kenya shillings</caption>
         <thead class="border-b border-line bg-tint"><tr><th scope="col" class={th}></th><th scope="col" class={th}>Term 1</th><th scope="col" class={th}>Term 2</th><th scope="col" class={th}>Term 3</th><th scope="col" class={th}>Year</th></tr></thead>
         <tbody class="divide-y divide-line">
           {fees.rows.map((r) => (

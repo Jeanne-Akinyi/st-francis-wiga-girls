@@ -1,0 +1,11 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "st-francis-wiga-girls.vercel.app" }],
+      "destination": "https://www.wigagirls.sc.ke/:path*",
+      "permanent": true
+    }
+  ]
+}

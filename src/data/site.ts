@@ -21,7 +21,7 @@ export const site = {
     listingName: 'Wiga girls high secondary', // name of the Google Maps listing
   },
   phone: '+254 141 522 526',
-  phoneConfirmed: false, // README: confirm in writing, then set true to show call links on the site
+  phoneConfirmed: true, // README: confirm in writing, then set true to show call links on the site
   poBox: 'P.O. Box 891, Migori', // confirmed by the school
   email: 'wigagirls4@gmail.com',
   whatsapp: '', // TODO e.g. 254141522526 if the number has WhatsApp

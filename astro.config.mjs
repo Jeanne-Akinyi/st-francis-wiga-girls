@@ -5,6 +5,8 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://www.wigagirls.sc.ke',
+  // One URL per page: /about (no trailing slash). Matches vercel.json trailingSlash:false.
+  trailingSlash: 'never',
   vite: { plugins: [tailwindcss()] },
   // The News page was removed at the Principal's request: send old links to the homepage.
   redirects: { '/news': '/', '/news/kcse-2025-improvement': '/' },
