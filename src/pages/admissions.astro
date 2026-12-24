@@ -6,6 +6,7 @@ import Card from '../components/Card.astro';
 import Callout from '../components/Callout.astro';
 import Icon from '../components/Icon.astro';
 import Figure from '../components/Figure.astro';
+import Button from '../components/Button.astro';
 import { site } from '../data/site';
 import { calendar } from '../data/calendar';
 import { documents, generalRequirements, boardingRequirements, personalItems, uniform, fees } from '../data/admissions';
@@ -81,6 +82,10 @@ const lists = [
       </table>
     </div>
     <p class="mt-4 max-w-2xl text-sm">{calendar.note}</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <Button href={`/calendar-${calendar.year}.ics`} download icon="calendar" variant="secondary" class="text-sm">Add term dates to your calendar</Button>
+      <Button href={`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(`webcal://www.wigagirls.sc.ke/calendar-${calendar.year}.ics`)}`} external variant="secondary" class="text-sm">Add to Google Calendar</Button>
+    </div>
   </Section>
 
   <Section tint title="What to bring" intro="From the school’s reporting requirements.">
