@@ -20,16 +20,16 @@ const photos = {
 };
 for (const [file, name] of Object.entries(photos)) {
   const src = path.join(dir, 'originals', file);
-  const full = await sharp(src).rotate().webp({ quality: 74 }).toFile(path.join(dir, `${name}.webp`));
+  const full = await sharp(src).rotate().webp({ quality: 80, smartSubsample: true }).toFile(path.join(dir, `${name}.webp`));
   console.log(name, `${full.width}x${full.height}`, `${Math.round(full.size / 1024)}KB`);
-  for (const w of [640, 1024]) await sharp(src).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 74 }).toFile(path.join(dir, `${name}-${w}.webp`));
+  for (const w of [640, 1024]) await sharp(src).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 80, smartSubsample: true }).toFile(path.join(dir, `${name}-${w}.webp`));
 }
 
 // Homepage "Around the school" strip only (not in the gallery page)
 {
   const name = 'classroom-wing-2';
   const src = path.join(dir, 'originals', wa('11.35.46 (3)'));
-  const full = await sharp(src).rotate().webp({ quality: 74 }).toFile(path.join(dir, `${name}.webp`));
+  const full = await sharp(src).rotate().webp({ quality: 80, smartSubsample: true }).toFile(path.join(dir, `${name}.webp`));
   console.log(name, `${full.width}x${full.height}`, `${Math.round(full.size / 1024)}KB`);
-  for (const w of [640, 1024]) await sharp(src).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 74 }).toFile(path.join(dir, `${name}-${w}.webp`));
+  for (const w of [640, 1024]) await sharp(src).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 80, smartSubsample: true }).toFile(path.join(dir, `${name}-${w}.webp`));
 }

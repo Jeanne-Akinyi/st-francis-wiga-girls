@@ -9,8 +9,8 @@ const orig = `${dir}/originals`;
 
 // Cultural festival group photo (1280x716): full frame, three sizes for srcset
 const festival = sharp(path.join(orig, 'cultural-pic1.jpg'));
-await festival.clone().webp({ quality: 70 }).toFile(`${dir}/cultural-festival-1.webp`);
-for (const w of [640, 1024]) await festival.clone().resize({ width: w }).webp({ quality: 70 }).toFile(`${dir}/cultural-festival-1-${w}.webp`);
+await festival.clone().webp({ quality: 80, smartSubsample: true }).toFile(`${dir}/cultural-festival-1.webp`);
+for (const w of [640, 1024]) await festival.clone().resize({ width: w }).webp({ quality: 80, smartSubsample: true }).toFile(`${dir}/cultural-festival-1-${w}.webp`);
 
 // Principal portrait (716x1280): crop [left, top, width, height] to head and shoulders, 3:4
 const crop = { left: 195, top: 60, width: 375, height: 500 };
@@ -20,6 +20,6 @@ console.log('cultural-festival-1.webp written');
 
 // Administration block: the seated person and table were removed (retouched) with scripts/retouch-admin-block.py, so no blur is needed.
 const admin = sharp(path.join(orig, 'admin-block-retouched.png'));
-await admin.clone().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 62 }).toFile(`${dir}/admin-block.webp`);
-for (const w of [640, 1024]) await admin.clone().resize({ width: w }).webp({ quality: 66 }).toFile(`${dir}/admin-block-${w}.webp`);
+await admin.clone().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80, smartSubsample: true }).toFile(`${dir}/admin-block.webp`);
+for (const w of [640, 1024]) await admin.clone().resize({ width: w }).webp({ quality: 80, smartSubsample: true }).toFile(`${dir}/admin-block-${w}.webp`);
 console.log('admin-block.webp written (retouched)');

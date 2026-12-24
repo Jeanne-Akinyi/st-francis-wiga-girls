@@ -50,12 +50,12 @@ for (const [file, name] of Object.entries(photos)) {
   const buf = await (await load(file, name)).toBuffer();
   const info = await sharp(buf)
     .resize({ width: name === 'dormitory' ? 1400 : 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 62 })
+    .webp({ quality: 80, smartSubsample: true })
     .toFile(out);
   console.log(out, `${info.width}x${info.height}`, `${Math.round(info.size / 1024)}KB`);
   // smaller variants for srcset (phones/tablets)
   for (const w of [640, 1024]) {
-    await sharp(buf).resize({ width: w }).webp({ quality: 66 }).toFile(path.join(dir, `${name}-${w}.webp`));
+    await sharp(buf).resize({ width: w }).webp({ quality: 80, smartSubsample: true }).toFile(path.join(dir, `${name}-${w}.webp`));
   }
 }
 
