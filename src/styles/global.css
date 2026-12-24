@@ -103,7 +103,28 @@
 .focus-on-dark :focus-visible { outline-color: var(--color-accent); }
 
 
+/* Header stays put during page changes; only the content cross-fades */
+header.sticky { view-transition-name: site-header; }
+
+/* Header shadow deepens once the page scrolls (no JS; ignored where unsupported) */
+@supports (animation-timeline: scroll()) {
+  header.sticky { animation: header-lift linear both; animation-timeline: scroll(); animation-range: 0 80px; }
+}
+@keyframes header-lift { to { box-shadow: 0 6px 20px rgb(15 31 92 / .14); } }
+
+/* Sections fade up as they scroll into view. Content stays fully visible where unsupported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(:first-child) > div {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal { from { opacity: 0; translate: 0 1.25rem; } }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
   @view-transition { navigation: none; }
 }

@@ -5,6 +5,7 @@ import { srcset } from '../lib/photo';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import IconTile from '../components/IconTile.astro';
+import Icon from '../components/Icon.astro';
 
 // Group photos by album, in order of first appearance.
 const groups = [...new Set(gallery.map((g) => g.album ?? 'Photos'))].map((title) => ({
@@ -38,7 +39,7 @@ const noteClass = 'flex items-start gap-4 rounded-xl border border-line bg-tint 
           const t = tiles[i % tiles.length];
           return (
             <a
-              href={g.src} target="_blank" rel="noopener"
+              href={g.src} target="_blank" rel="noopener" data-lb data-alt={g.alt} data-caption={g.caption}
               class:list={['group relative block overflow-hidden rounded-xl bg-tint-strong shadow-sm ring-1 ring-ink/10 focus-visible:outline-offset-4', t.cls]}
             >
               <img
@@ -65,4 +66,82 @@ const noteClass = 'flex items-start gap-4 rounded-xl border border-line bg-tint 
       </aside>
     </Section>
   )}
+  {gallery.length > 0 && (
+    <dialog
+      id="lightbox" aria-label="Photo viewer"
+      class="m-0 h-full max-h-none w-full max-w-none items-center justify-center bg-transparent p-0 open:flex open:animate-[fade-in_.2s_ease-out] backdrop:bg-ink/90"
+    >
+      <figure data-lb-figure class="flex h-full w-full flex-col items-center justify-center px-4 py-16 md:px-20">
+        <img data-lb-img alt="" class="max-h-full max-w-full rounded-lg object-contain shadow-2xl" />
+        <figcaption class="mt-3 text-center text-sm text-on-primary">
+          <span data-lb-caption class="font-medium"></span>
+          <span data-lb-count class="ml-2 text-on-dark" aria-live="polite"></span>
+        </figcaption>
+      </figure>
+      <button type="button" data-lb-close aria-label="Close photo" class="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-md text-on-primary hover:bg-on-primary/10 focus-visible:outline-accent">
+        <Icon name="close" class="h-6 w-6" />
+      </button>
+      <button type="button" data-lb-prev aria-label="Previous photo" class="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-ink/60 text-on-primary hover:bg-ink focus-visible:outline-accent md:left-5">
+        <Icon name="chevron" class="h-6 w-6 rotate-180" />
+      </button>
+      <button type="button" data-lb-next aria-label="Next photo" class="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-ink/60 text-on-primary hover:bg-ink focus-visible:outline-accent md:right-5">
+        <Icon name="chevron" class="h-6 w-6" />
+      </button>
+    </dialog>
+  )}
 </Base>
+
+<script>
+  // Photo viewer: native <dialog> (Esc, focus trap, backdrop from the browser). Without JS the links open the photo itself.
+  const dialog = document.getElementById('lightbox');
+  if (dialog instanceof HTMLDialogElement) {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lb]')];
+    const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const caption = dialog.querySelector('[data-lb-caption]')!;
+    const count = dialog.querySelector('[data-lb-count]')!;
+    let index = 0;
+
+    const show = (n: number) => {
+      index = (n + links.length) % links.length;
+      const a = links[index];
+      img.src = a.getAttribute('href') ?? '';
+      img.alt = a.dataset.alt ?? '';
+      caption.textContent = a.dataset.caption ?? '';
+      count.textContent = `${index + 1} of ${links.length}`;
+    };
+
+    links.forEach((a, n) =>
+      a.addEventListener('click', (e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let "open in new tab" work
+        e.preventDefault();
+        show(n);
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+      }),
+    );
+
+    dialog.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-lb-next]')!.addEventListener('click', () => show(index + 1));
+    dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { document.body.style.overflow = ''; links[index]?.focus(); });
+
+    // Click on the dark area (not the photo or a button) closes the viewer.
+    dialog.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === dialog || t.hasAttribute('data-lb-figure')) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+
+    // Swipe left/right on phones.
+    let startX = 0;
+    dialog.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    dialog.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>
