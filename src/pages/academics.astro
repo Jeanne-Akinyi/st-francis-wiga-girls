@@ -3,12 +3,18 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
-import Button from '../components/Button.astro';
+import KcseChart from '../components/KcseChart.astro';
 import { site, pathways, kcse } from '../data/site';
 
 // TODO: subjects actually offered per pathway, from the school
 const subjects: Record<string, string[]> = { 'STEM': [], 'Social Sciences': [], 'Arts & Sports Science': [] };
+const first = kcse[0];
 const latest = kcse[kcse.length - 1];
+const best = kcse.reduce((a, b) => (b.mean > a.mean ? b : a));
+// Year-on-year change, worked out from the means in src/data/site.ts
+const rows = kcse.map((k, i) => ({ ...k, change: i === 0 ? null : +(k.mean - kcse[i - 1].mean).toFixed(1) }));
+const sign = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+const td = 'px-4 py-3';
 ---
 <Base title="Academics" description={`Competency Based Education pathways at ${site.name}.`}>
   <PageHeader title="Academics">
@@ -29,13 +35,36 @@ const latest = kcse[kcse.length - 1];
     <p class="mt-4 text-sm text-muted">For the pathways and subject combinations currently available, please contact the school.</p>
   </Section>
 
-  <Section tint>
-    <div class="md:flex md:items-center md:justify-between md:gap-6">
+  <Section id="results" tint title="KCSE results" intro={`Mean score out of 12 for every KCSE class since our first candidates in ${first.year}.`}>
+    <div class="grid items-start gap-6 lg:grid-cols-2">
+      <KcseChart />
       <div>
-        <h2 class="text-xl font-bold md:text-2xl">Rising KCSE results</h2>
-        <p class="mt-1 text-muted">KCSE mean score rose from {kcse[0].mean} in {kcse[0].year} to {latest.mean} in {latest.year}.</p>
+        <div class="overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
+          <table class="w-full text-left text-sm">
+            <caption class="sr-only">KCSE mean score by year, out of 12, with the change from the year before</caption>
+            <thead class="border-b border-line bg-tint">
+              <tr><th scope="col" class={`${td} font-semibold text-ink`}>Year</th><th scope="col" class={`${td} font-semibold text-ink`}>Mean score</th><th scope="col" class={`${td} font-semibold text-ink`}>Change</th></tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              {[...rows].reverse().map((r) => (
+                <tr class={r.year === best.year ? 'bg-tint/60' : ''}>
+                  <th scope="row" class={`${td} font-semibold text-ink`}>{r.year}{r.year === best.year && <span class="ml-2 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">Best yet</span>}</th>
+                  <td class={`${td} font-display text-lg font-bold text-ink`}>{r.mean}</td>
+                  <td class={td}>
+                    {r.change === null
+                      ? <span class="text-muted">First candidates</span>
+                      : <span class={r.change >= 0 ? 'font-semibold text-success' : 'font-semibold text-danger'}>{sign(r.change)}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-sm text-muted">
+          Our mean score has risen {(latest.mean - first.mean).toFixed(1)} points since {first.year}, with {latest.year} our best result so far.
+          For subject results, please contact the school.
+        </p>
       </div>
-      <Button href="/about" class="mt-4 md:mt-0">See full results</Button>
     </div>
   </Section>
 
